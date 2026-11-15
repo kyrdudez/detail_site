@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<!--
+  index.html — структура всего сайта.
+
+  Сайт одностраничный по устройству, но многостраничный для посетителя:
+  все «страницы» (главная, три услуги, наши работы, контакты) лежат здесь
+  в виде блоков <section class="page" data-page="...">, а script.js
+  показывает нужный блок в зависимости от адреса после # (например, #/uslugi/keramika).
+
+  Что подставляет script.js (менять это в HTML не нужно):
+    data-brand      — название компании
+    data-city       — город
+    data-price="…"  — цена «от …» для услуги
+    data-tg-link    — ссылка на Telegram (href)
+    data-tg-handle  — @имя в Telegram (текст)
+    data-gallery="…" — плитки портфолио (фото или заглушки)
+-->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Заголовок вкладки; script.js меняет его при переходе между страницами -->
+  <title>Детейлинг в Казани</title>
+  <meta name="description" content="Детейлинг-студия в Казани: оклейка автомобиля плёнкой, керамическое покрытие, тонировка.">
+  <!-- Тёмный цвет панели браузера на телефонах -->
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================= ШАПКА ================= -->
+  <header class="header">
+    <div class="container header__inner">
+
+      <!-- Логотип: текст подставляется из настроек в script.js -->
+      <a href="#/" class="logo">
+        <span data-brand>НАЗВАНИЕ</span>
+        <small>Детейлинг · <span data-city>Казань</span></small>
+      </a>
+
+      <!-- Главное меню. data-route у ссылок нужен, чтобы подсветить активный пункт -->
+      <nav class="nav" id="nav" aria-label="Главное меню">
+
+        <!-- Пункт «Услуги» с выпадающим списком -->
+        <div class="nav__item" id="services-menu">
+          <button class="nav__link" type="button" id="services-toggle" aria-expanded="false" aria-haspopup="true" data-route-group="uslugi">
+            Услуги
+            <svg class="nav__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown">
+            <a href="#/uslugi/keramika" data-route="/uslugi/keramika">Керамика</a>
+            <a href="#/uslugi/plenka" data-route="/uslugi/plenka">Оклейка плёнкой</a>
+            <a href="#/uslugi/tonirovka" data-route="/uslugi/tonirovka">Тонировка</a>
+          </div>
+        </div>
+
+        <a href="#/raboty" class="nav__link" data-route="/raboty">Наши работы</a>
+        <a href="#/kontakty" class="nav__link" data-route="/kontakty">Контакты</a>
+
+        <!-- Эта кнопка видна только в мобильном меню -->
+        <button class="btn nav__mobile-cta" type="button" data-order>Оставить заявку</button>
+      </nav>
+
+      <!-- Кнопка заявки справа (на десктопе) -->
+      <button class="btn btn--ghost header__cta" type="button" data-order>Оставить заявку</button>
+
+      <!-- Кнопка мобильного меню -->
+      <button class="burger" type="button" id="burger" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+
+  <main id="main">
+
+    <!-- ================= СТРАНИЦА: ГЛАВНАЯ (#/) ================= -->
+    <section class="page" data-page="/" data-title="Детейлинг в Казани">
+
+      <!-- Первый экран -->
+      <div class="hero">
+        <div class="container hero__inner">
+          <span class="eyebrow">Детейлинг-студия · <span data-city>Казань</span></span>
+          <h1>Защита и преображение автомобиля без компромиссов</h1>
+          <p class="hero__lead">Оклеиваем кузов защитной и цветной плёнкой, наносим керамику и тонируем стёкла. Аккуратно, в срок и с гарантией на работу.</p>
+          <div class="hero__actions">
+            <button class="btn" type="button" data-order>Рассчитать стоимость</button>
+            <a class="btn btn--ghost" href="#/raboty">Смотреть работы</a>
+          </div>
+          <!-- Цифры — заглушки, заменить на реальные -->
+          <div class="hero__stats">
+            <div><b>5+ лет</b><span>опыта мастеров</span></div>
+            <div><b>300+</b><span>автомобилей</span></div>
+            <div><b>до 10 лет</b><span>гарантия на плёнку</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Карточки услуг -->
+      <div class="section section--alt">
+        <div class="container">
+          <div class="section__head">
+            <span class="eyebrow">Услуги</span>
+            <h2>Чем мы занимаемся</h2>
+            <p class="muted">Каждую машину осматриваем перед работой и подбираем материалы под задачу и бюджет.</p>
+          </div>
+          <div class="cards">
+            <a class="card" href="#/uslugi/keramika">
+              <span class="card__num">01</span>
+              <h3>Керамика</h3>
+              <p>Твёрдое защитное покрытие для кузова: глубокий блеск, лёгкая мойка и защита от реагентов.</p>
+              <div class="card__foot"><span class="price" data-price="ceramic">от —</span><span class="arrow" aria-hidden="true">→</span></div>
+            </a>
+            <a class="card" href="#/uslugi/plenka">
+              <span class="card__num">02</span>
+              <h3>Оклейка плёнкой</h3>
+              <p>Защита кузова полиуретаном от сколов и царапин или полная смена цвета винилом.</p>
+              <div class="card__foot"><span class="price" data-price="film">от —</span><span class="arrow" aria-hidden="true">→</span></div>
+            </a>
+            <a class="card" href="#/uslugi/tonirovka">
+              <span class="card__num">03</span>
+              <h3>Тонировка</h3>
+              <p>Тонировка задней полусферы и атермальные плёнки для комфорта в салоне.</p>
+              <div class="card__foot"><span class="price" data-price="tint">от —</span><span class="arrow" aria-hidden="true">→</span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Преимущества -->
+      <div class="section">
+        <div class="container">
+          <div class="section__head">
+            <span class="eyebrow">Почему мы</span>
+            <h2>Работаем так, как сделали бы для себя</h2>
+          </div>
+          <div class="features">
+            <div class="feature"><h3>Чистый бокс</h3><p>Отдельное помещение с освещением и контролем пыли.</p></div>
+            <div class="feature"><h3>Без снятия лака</h3><p>Режем плёнку на плоттере по лекалам, а не ножом по кузову.</p></div>
+            <div class="feature"><h3>Проверенные материалы</h3><p>Работаем с плёнками и составами, в которых уверены.</p></div>
+            <div class="feature"><h3>Гарантия</h3><p>Даём письменную гарантию на работу и материал.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Последние работы (первые плитки из портфолио всех услуг) -->
+      <div class="section section--alt">
+        <div class="container">
+          <div class="section__head">
+            <span class="eyebrow">Портфолио</span>
+            <h2>Последние работы</h2>
+          </div>
+          <div class="gallery" data-gallery="all" data-limit="6"></div>
+          <div class="gallery__more"><a class="btn btn--ghost" href="#/raboty">Все работы</a></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= СТРАНИЦА: КЕРАМИКА (#/uslugi/keramika) ================= -->
+    <section class="page" data-page="/uslugi/keramika" data-title="Керамическое покрытие">
+      <div class="page-hero">
+        <div class="container">
+          <div class="breadcrumbs"><a href="#/">Главная</a> / Услуги / Керамика</div>
+          <h1>Керамическое покрытие</h1>
+          <p>Прозрачный твёрдый слой на лакокрасочном покрытии, который защищает кузов от внешней среды и сохраняет блеск на годы.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container split">
+          <!-- Описание услуги -->
+          <div class="prose">
+            <h2>Что это такое</h2>
+            <p>Керамика — это состав на основе диоксида кремния. После нанесения он полимеризуется и образует на лаке тонкую прочную плёнку. Поверхность становится гладкой и гидрофобной: вода и грязь скатываются, машину проще мыть, а реагенты и птичий помёт меньше вредят лаку.</p>
+            <p>Покрытие не заменяет плёнку от сколов, но отлично дополняет её и подходит тем, кто хочет сохранить блеск без оклейки.</p>
+            <h3>Что вы получаете</h3>
+            <ul>
+              <li>глубокий насыщенный цвет и зеркальный блеск;</li>
+              <li>защиту от реагентов, ультрафиолета и окисления;</li>
+              <li>лёгкую мойку и меньше налипания грязи;</li>
+              <li>срок службы от 1 до 3 лет в зависимости от состава.</li>
+            </ul>
+          </div>
+          <!-- Цена и кнопка записи -->
+          <aside class="price-box">
+            <span class="eyebrow">Стоимость</span>
+            <span class="price" data-price="ceramic">от —</span>
+            <ul>
+              <li>Срок работы <b>1–2 дня</b></li>
+              <li>Слоёв <b>1–3</b></li>
+              <li>Гарантия <b>до 3 лет</b></li>
+            </ul>
+            <button class="btn" type="button" data-order="ceramic">Записаться</button>
+          </aside>
+        </div>
+      </div>
+
+      <div class="section section--alt">
+        <div class="container">
+          <div class="section__head"><span class="eyebrow">Процесс</span><h2>Как проходит работа</h2></div>
+          <div class="steps">
+            <div class="step"><h3>Детейлинг-мойка</h3><p>Двухфазная мойка, удаление битума и металлических вкраплений.</p></div>
+            <div class="step"><h3>Полировка</h3><p>Убираем мелкие царапины и голограммы, чтобы покрытие легло на ровный лак.</p></div>
+            <div class="step"><h3>Обезжиривание</h3><p>Очищаем поверхность от остатков полировальной пасты.</p></div>
+            <div class="step"><h3>Нанесение и сушка</h3><p>Наносим состав по элементам и выдерживаем машину в тёплом боксе.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="section__head"><span class="eyebrow">Портфолио</span><h2>Примеры работ</h2></div>
+          <div class="gallery" data-gallery="ceramic"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= СТРАНИЦА: ОКЛЕЙКА ПЛЁНКОЙ (#/uslugi/plenka) ================= -->
+    <section class="page" data-page="/uslugi/plenka" data-title="Оклейка автомобиля плёнкой">
+      <div class="page-hero">
+        <div class="container">
+          <div class="breadcrumbs"><a href="#/">Главная</a> / Услуги / Оклейка плёнкой</div>
+          <h1>Оклейка плёнкой</h1>
+          <p>Защищаем кузов от сколов и царапин прозрачным полиуретаном или полностью меняем цвет автомобиля виниловой плёнкой.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container split">
+          <div class="prose">
+            <h2>Что это такое</h2>
+            <p><b>Защитная (антигравийная) плёнка</b> — прозрачный полиуретан толщиной около 200 мкм. Он принимает на себя удары камней, песка и мелкие царапины, а небольшие потёртости затягиваются сами при нагреве. Можно оклеить весь кузов или только зоны риска: капот, бампер, фары, зеркала, пороги.</p>
+            <p><b>Цветная плёнка</b> — способ сменить цвет машины без покраски: глянец, мат, сатин, металлик. Заводская краска под плёнкой остаётся целой, а вернуть исходный вид можно в любой момент.</p>
+            <h3>Как мы работаем</h3>
+            <ul>
+              <li>готовим кузов: мойка, очистка, при необходимости полировка;</li>
+              <li>снимаем мешающие детали — ручки, эмблемы, молдинги;</li>
+              <li>раскраиваем плёнку по лекалам на плоттере;</li>
+              <li>заворачиваем края, чтобы стыков почти не было видно;</li>
+              <li>выдерживаем машину в боксе и проводим финальный осмотр.</li>
+            </ul>
+          </div>
+          <aside class="price-box">
+            <span class="eyebrow">Стоимость</span>
+            <span class="price" data-price="film">от —</span>
+            <ul>
+              <li>Зоны риска <b>1–2 дня</b></li>
+              <li>Полный кузов <b>4–7 дней</b></li>
+              <li>Гарантия <b>до 10 лет</b></li>
+            </ul>
+            <button class="btn" type="button" data-order="film">Записаться</button>
+          </aside>
+        </div>
+      </div>
+
+      <div class="section section--alt">
+        <div class="container">
+          <div class="section__head"><span class="eyebrow">Процесс</span><h2>Этапы работы</h2></div>
+          <div class="steps">
+            <div class="step"><h3>Осмотр и расчёт</h3><p>Смотрим состояние лака, обсуждаем зоны оклейки или цвет.</p></div>
+            <div class="step"><h3>Подготовка</h3><p>Мойка, удаление загрязнений, разбор нужных элементов.</p></div>
+            <div class="step"><h3>Оклейка</h3><p>Монтаж плёнки в чистом боксе с заворотом кромок.</p></div>
+            <div class="step"><h3>Выдача</h3><p>Финальный контроль, рекомендации по уходу, гарантия.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="section__head"><span class="eyebrow">Портфолио</span><h2>Примеры работ</h2></div>
+          <div class="gallery" data-gallery="film"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= СТРАНИЦА: ТОНИРОВКА (#/uslugi/tonirovka) ================= -->
+    <section class="page" data-page="/uslugi/tonirovka" data-title="Тонировка стёкол">
+      <div class="page-hero">
+        <div class="container">
+          <div class="breadcrumbs"><a href="#/">Главная</a> / Услуги / Тонировка</div>
+          <h1>Тонировка стёкол</h1>
+          <p>Плёнки на стёкла, которые делают салон приватнее, прохладнее и защищают обивку от выгорания.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container split">
+          <div class="prose">
+            <h2>Что это такое</h2>
+            <p>Тонировочная плёнка клеится на внутреннюю сторону стекла. Она снижает нагрев салона, задерживает ультрафиолет и делает пассажиров менее заметными снаружи. Атермальные плёнки почти прозрачны, но отражают значительную часть тепла.</p>
+            <p>Подбираем светопропускаемость с учётом требований закона: передние стёкла и лобовое — не темнее допустимого, задняя полусфера — на ваш выбор.</p>
+            <h3>Как мы работаем</h3>
+            <ul>
+              <li>тщательно моем и обезжириваем стёкла;</li>
+              <li>выкраиваем плёнку по форме стекла и формуем её феном;</li>
+              <li>клеим на монтажный раствор и выгоняем влагу;</li>
+              <li>проверяем отсутствие пузырей и пыли.</li>
+            </ul>
+          </div>
+          <aside class="price-box">
+            <span class="eyebrow">Стоимость</span>
+            <span class="price" data-price="tint">от —</span>
+            <ul>
+              <li>Задняя полусфера <b>2–3 часа</b></li>
+              <li>Атермальная плёнка <b>по запросу</b></li>
+              <li>Гарантия <b>до 5 лет</b></li>
+            </ul>
+            <button class="btn" type="button" data-order="tint">Записаться</button>
+          </aside>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="section__head"><span class="eyebrow">Портфолио</span><h2>Примеры работ</h2></div>
+          <div class="gallery" data-gallery="tint"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= СТРАНИЦА: НАШИ РАБОТЫ (#/raboty) ================= -->
+    <section class="page" data-page="/raboty" data-title="Наши работы">
+      <div class="page-hero">
+        <div class="container">
+          <div class="breadcrumbs"><a href="#/">Главная</a> / Наши работы</div>
+          <h1>Наши работы</h1>
+          <p>Автомобили, которые прошли через нашу студию. Выберите услугу, чтобы посмотреть примеры.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <!-- Фильтры: data-filter совпадает с ключом услуги в настройках script.js -->
+          <div class="filters" id="filters">
+            <button class="filter is-active" type="button" data-filter="all">Все</button>
+            <button class="filter" type="button" data-filter="ceramic">Керамика</button>
+            <button class="filter" type="button" data-filter="film">Оклейка плёнкой</button>
+            <button class="filter" type="button" data-filter="tint">Тонировка</button>
+          </div>
+          <!-- Сюда script.js выводит плитки выбранной услуги -->
+          <div class="gallery" id="works-gallery" data-gallery="all"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= СТРАНИЦА: КОНТАКТЫ (#/kontakty) ================= -->
+    <section class="page" data-page="/kontakty" data-title="Контакты">
+      <div class="page-hero">
+        <div class="container">
+          <div class="breadcrumbs"><a href="#/">Главная</a> / Контакты</div>
+          <h1>Контакты</h1>
+          <p>Удобнее всего написать нам в Telegram: пришлите марку и модель машины, и мы сориентируем по цене и срокам.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="contact-cards">
+            <div class="contact-card">
+              <span class="eyebrow">Telegram</span>
+              <b data-tg-handle>@your_telegram</b>
+              <a class="btn" href="#" data-tg-link target="_blank" rel="noopener">Написать</a>
+            </div>
+            <div class="contact-card">
+              <span class="eyebrow">Город</span>
+              <b data-city>Казань</b>
+              <p class="muted">Точный адрес студии сообщим при записи.</p>
+            </div>
+            <div class="contact-card">
+              <span class="eyebrow">Режим работы</span>
+              <b>Ежедневно, 10:00–20:00</b>
+              <p class="muted">По предварительной записи.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Частые вопросы -->
+      <div class="section section--alt">
+        <div class="container faq">
+          <div class="section__head"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2></div>
+          <details><summary>Сколько стоит работа на мою машину?</summary><p>Цена зависит от размера автомобиля, состояния кузова и выбранных материалов. Оставьте заявку — мы уточним детали и назовём точную стоимость.</p></details>
+          <details><summary>Можно ли снять плёнку потом?</summary><p>Да. Качественная плёнка снимается без вреда для заводского лака, если краска не перекрашивалась.</p></details>
+          <details><summary>Сколько времени занимает работа?</summary><p>От пары часов для тонировки до недели для полной оклейки кузова. Сроки называем заранее.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================= ФОРМА ЗАЯВКИ (общая для всех страниц) ================= -->
+  <section class="section" id="order">
+    <div class="container lead">
+      <div>
+        <span class="eyebrow">Заявка</span>
+        <h2>Рассчитаем стоимость для вашего автомобиля</h2>
+        <p class="muted">Заполните форму — заявка уйдёт нам в Telegram, и мы ответим в течение рабочего дня.</p>
+        <p class="muted">Или напишите напрямую: <a href="#" data-tg-link data-tg-handle target="_blank" rel="noopener">@your_telegram</a></p>
+      </div>
+
+      <!-- novalidate: проверку полей делает script.js, чтобы показывать свои сообщения -->
+      <form class="form" id="order-form" novalidate>
+        <div class="field">
+          <label for="f-name">Имя</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+        </div>
+        <div class="field">
+          <label for="f-phone">Телефон</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="field">
+          <label for="f-car">Автомобиль</label>
+          <input id="f-car" name="car" type="text" placeholder="Марка, модель, год" required>
+        </div>
+        <div class="field">
+          <label for="f-service">Услуга</label>
+          <!-- value совпадает с ключами услуг в script.js -->
+          <select id="f-service" name="service" required>
+            <option value="" disabled selected>Выберите услугу</option>
+            <option value="ceramic">Керамика</option>
+            <option value="film">Оклейка плёнкой</option>
+            <option value="tint">Тонировка</option>
+            <option value="other">Другое / не знаю</option>
+          </select>
+        </div>
+        <div class="field form__full">
+          <label for="f-comment">Комментарий (необязательно)</label>
+          <textarea id="f-comment" name="comment" placeholder="Например: защитить капот и фары"></textarea>
+        </div>
+        <div class="form__full">
+          <button class="btn" type="submit">Отправить в Telegram</button>
+        </div>
+        <!-- Сюда script.js выводит результат отправки -->
+        <p class="form__status form__full" id="form-status" role="status" aria-live="polite"></p>
+        <p class="form__note form__full">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ================= ПОДВАЛ ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__col">
+          <b data-brand>НАЗВАНИЕ</b>
+          <span>Детейлинг-студия, <span data-city>Казань</span></span>
+        </div>
+        <div class="footer__col">
+          <b>Услуги</b>
+          <a href="#/uslugi/keramika">Керамика</a>
+          <a href="#/uslugi/plenka">Оклейка плёнкой</a>
+          <a href="#/uslugi/tonirovka">Тонировка</a>
+        </div>
+        <div class="footer__col">
+          <b>Компания</b>
+          <a href="#/raboty">Наши работы</a>
+          <a href="#/kontakty">Контакты</a>
+        </div>
+        <div class="footer__col">
+          <b>Связь</b>
+          <a href="#" data-tg-link data-tg-handle target="_blank" rel="noopener">@your_telegram</a>
+        </div>
+      </div>
+      <!-- Год подставляет script.js -->
+      <div class="footer__bottom">© <span id="year">2026</span> <span data-brand>НАЗВАНИЕ</span>. Все права защищены.</div>
+    </div>
+  </footer>
+
+  <!-- Скрипт подключён в конце, чтобы вся разметка уже была загружена -->
+  <script src="script.js"></script>
+</body>
+</html>

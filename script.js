@@ -1,0 +1,399 @@
+/* ==========================================================================
+   script.js — вся логика сайта.
+
+   Разделы:
+     1. НАСТРОЙКИ — название, Telegram, цены, портфолио, отправка формы.
+                    Обычно менять нужно только этот раздел.
+     2. Подстановка настроек в страницу (название, цены, ссылки)
+     3. Маршрутизация: показ нужной «страницы» по адресу после #
+     4. Меню: выпадающий список «Услуги» и мобильное меню
+     5. Портфолио: вывод фото или плиток-заглушек, фильтры
+     6. Форма заявки: проверка полей и отправка в Telegram
+     7. Запуск
+   ========================================================================== */
+
+/* Строгий режим и обёртка-функция: переменные не попадают в глобальную область */
+(function () {
+  "use strict";
+
+  /* ======================================================================
+     1. НАСТРОЙКИ
+     ====================================================================== */
+  const SITE = {
+    // Название компании — подставится в логотип, подвал и заголовок вкладки.
+    name: "НАЗВАНИЕ",
+    city: "Казань",
+
+    // Имя пользователя в Telegram БЕЗ «@» (ЗАГЛУШКА — заменить на настоящее).
+    telegram: "your_telegram",
+
+    // Цены «от …» в рублях для каждой услуги.
+    prices: {
+      ceramic: 15000,
+      film: 40000,
+      tint: 5000
+    },
+
+    // Как отправлять заявку:
+    //  "telegram-link" — ЗАГЛУШКА без сервера. Текст заявки копируется в буфер
+    //                    обмена и открывается чат в Telegram с уже вписанным
+    //                    текстом; клиенту остаётся нажать «Отправить».
+    //  "endpoint"      — когда появится сервер. Форма отправляет JSON
+    //                    { name, phone, car, service, comment } методом POST
+    //                    на адрес endpoint, а сервер пересылает его боту (см. README).
+    form: {
+      mode: "telegram-link",
+      endpoint: "" // например: "https://ваш-домен.ru/api/lead"
+    },
+
+    // Портфолио. Положите фото в img/portfolio/<папка услуги>/ и добавьте строку:
+    //   { src: "img/portfolio/film/bmw-x5.jpg", title: "BMW X5", text: "Полиуретан, весь кузов" }
+    // Пока список пуст, вместо фото показываются тёмные плитки-заглушки.
+    portfolio: {
+      ceramic: [],
+      film: [],
+      tint: []
+    },
+
+    // Сколько плиток-заглушек показывать на услугу, пока нет фото.
+    placeholdersPerService: 6
+  };
+
+  // Названия услуг: ключ (как в настройках и в форме) → текст для людей.
+  const SERVICE_NAMES = {
+    ceramic: "Керамика",
+    film: "Оклейка плёнкой",
+    tint: "Тонировка",
+    other: "Другое / не знаю"
+  };
+
+
+  /* ======================================================================
+     Вспомогательные функции
+     ====================================================================== */
+
+  // Короткие записи для поиска элементов на странице.
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+  // Форматирует число как цену: 40000 → «от 40 000 ₽».
+  function formatPrice(value) {
+    return "от " + Number(value).toLocaleString("ru-RU") + " ₽";
+  }
+
+  // Экранирует текст перед вставкой в HTML, чтобы подписи из настроек
+  // не могли сломать разметку.
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[ch]);
+  }
+
+
+  /* ======================================================================
+     2. Подстановка настроек в страницу
+     ====================================================================== */
+  function applySettings() {
+    // Название компании и город во всех местах с атрибутами data-brand / data-city.
+    $$("[data-brand]").forEach((el) => { el.textContent = SITE.name; });
+    $$("[data-city]").forEach((el) => { el.textContent = SITE.city; });
+
+    // Цены: <span data-price="film"> → «от 40 000 ₽».
+    $$("[data-price]").forEach((el) => {
+      const price = SITE.prices[el.dataset.price];
+      if (price) el.textContent = formatPrice(price);
+    });
+
+    // Ссылки и подписи Telegram.
+    const tgUrl = "https://t.me/" + SITE.telegram;
+    $$("[data-tg-link]").forEach((el) => { el.href = tgUrl; });
+    $$("[data-tg-handle]").forEach((el) => { el.textContent = "@" + SITE.telegram; });
+
+    // Текущий год в подвале.
+    $("#year").textContent = new Date().getFullYear();
+  }
+
+
+  /* ======================================================================
+     3. Маршрутизация
+     Адрес страницы хранится после «#»: #/uslugi/plenka, #/raboty и т.д.
+     Так у каждой страницы свой адрес, ссылки можно сохранять и пересылать,
+     а кнопки «назад/вперёд» в браузере работают без сервера.
+     ====================================================================== */
+
+  // Возвращает путь из адреса: «#/raboty» → «/raboty». Пустой адрес — главная.
+  function currentRoute() {
+    const path = location.hash.replace(/^#/, "");
+    return path.startsWith("/") ? path : "/";
+  }
+
+  // Показывает страницу, соответствующую текущему адресу.
+  function showPage() {
+    const route = currentRoute();
+    const pages = $$(".page");
+
+    // Ищем страницу с таким адресом; если её нет — показываем главную.
+    const target = pages.find((p) => p.dataset.page === route) || pages.find((p) => p.dataset.page === "/");
+    pages.forEach((p) => p.classList.toggle("is-active", p === target));
+
+    // Заголовок вкладки: «Керамическое покрытие — НАЗВАНИЕ».
+    document.title = target.dataset.title + " — " + SITE.name;
+
+    // Подсветка активного пункта меню.
+    $$("[data-route]").forEach((a) => a.classList.toggle("is-active", a.dataset.route === route));
+    // Кнопка «Услуги» подсвечивается на любой странице услуги.
+    $("#services-toggle").classList.toggle("is-active", route.startsWith("/uslugi/"));
+
+    // После перехода закрываем меню и поднимаемся к началу страницы.
+    closeMenus();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+
+  /* ======================================================================
+     4. Меню
+     ====================================================================== */
+  const servicesMenu = $("#services-menu");
+  const servicesToggle = $("#services-toggle");
+  const burger = $("#burger");
+
+  // Закрывает выпадающий список и мобильное меню.
+  function closeMenus() {
+    servicesMenu.classList.remove("is-open");
+    servicesToggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("menu-open");
+    burger.setAttribute("aria-expanded", "false");
+  }
+
+  function initMenu() {
+    // «Услуги»: на десктопе список открывается и при наведении (это делает CSS),
+    // а нажатие нужно для телефонов и для управления с клавиатуры.
+    servicesToggle.addEventListener("click", (e) => {
+      e.stopPropagation(); // чтобы клик не дошёл до document и не закрыл меню сразу
+      const open = servicesMenu.classList.toggle("is-open");
+      servicesToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    // Бургер: открывает и закрывает мобильное меню.
+    burger.addEventListener("click", () => {
+      const open = document.body.classList.toggle("menu-open");
+      burger.setAttribute("aria-expanded", String(open));
+    });
+
+    // Клик мимо выпадающего списка закрывает его.
+    document.addEventListener("click", (e) => {
+      if (!servicesMenu.contains(e.target)) {
+        servicesMenu.classList.remove("is-open");
+        servicesToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Клавиша Esc закрывает все меню.
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenus(); });
+  }
+
+
+  /* ======================================================================
+     5. Портфолио
+     ====================================================================== */
+
+  // Иконка автомобиля для плиток-заглушек.
+  const CAR_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">' +
+    '<path d="M3 13l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 5v4a1 1 0 0 1-1 1h-1a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H4a1 1 0 0 1-1-1z"/>' +
+    '<path d="M3 13h18"/></svg>';
+
+  // Собирает список плиток для услуги (или для всех услуг, если key = "all").
+  // Если фото у услуги нет, возвращает заглушки.
+  function getTiles(key) {
+    const keys = key === "all" ? Object.keys(SITE.portfolio) : [key];
+    let tiles = [];
+
+    keys.forEach((k) => {
+      const photos = SITE.portfolio[k] || [];
+      if (photos.length) {
+        // Есть фото: берём их и запоминаем услугу для подписи.
+        tiles = tiles.concat(photos.map((p) => ({ ...p, service: k })));
+      } else {
+        // Фото нет: создаём заглушки.
+        for (let i = 0; i < SITE.placeholdersPerService; i++) {
+          tiles.push({ placeholder: true, service: k });
+        }
+      }
+    });
+
+    // На «Все работы» перемешиваем услуги по очереди (керамика, плёнка, тонировка, …),
+    // чтобы в первых плитках были видны все направления.
+    if (key === "all") {
+      const groups = keys.map((k) => tiles.filter((t) => t.service === k));
+      const mixed = [];
+      const max = Math.max(...groups.map((g) => g.length));
+      for (let i = 0; i < max; i++) groups.forEach((g) => { if (g[i]) mixed.push(g[i]); });
+      tiles = mixed;
+    }
+    return tiles;
+  }
+
+  // Возвращает HTML одной плитки.
+  function tileHtml(tile) {
+    const serviceName = SERVICE_NAMES[tile.service];
+    if (tile.placeholder) {
+      return '<figure class="tile tile--ph">' + CAR_ICON +
+        '<figcaption class="tile__cap"><b>' + serviceName + '</b><span>Фото скоро появится</span></figcaption></figure>';
+    }
+    // loading="lazy" — фото грузятся только когда до них долистали.
+    return '<figure class="tile">' +
+      '<img src="' + escapeHtml(tile.src) + '" alt="' + escapeHtml(tile.title || serviceName) + '" loading="lazy">' +
+      '<figcaption class="tile__cap"><b>' + escapeHtml(tile.title || serviceName) + '</b>' +
+      '<span>' + escapeHtml(tile.text || serviceName) + '</span></figcaption></figure>';
+  }
+
+  // Заполняет контейнер плитками. data-limit ограничивает их количество.
+  function renderGallery(container, key) {
+    const limit = Number(container.dataset.limit) || Infinity;
+    container.innerHTML = getTiles(key).slice(0, limit).map(tileHtml).join("");
+  }
+
+  function initPortfolio() {
+    // Все галереи на страницах: ключ услуги берётся из data-gallery.
+    $$("[data-gallery]").forEach((el) => renderGallery(el, el.dataset.gallery));
+
+    // Фильтры на странице «Наши работы».
+    const worksGallery = $("#works-gallery");
+    $$("#filters .filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $$("#filters .filter").forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderGallery(worksGallery, btn.dataset.filter);
+      });
+    });
+  }
+
+
+  /* ======================================================================
+     6. Форма заявки
+     ====================================================================== */
+  const form = $("#order-form");
+  const statusEl = $("#form-status");
+
+  // Показывает сообщение под формой; type — "ok" или "err".
+  function setStatus(text, type) {
+    statusEl.textContent = text;
+    statusEl.className = "form__status form__full" + (type ? " " + type : "");
+  }
+
+  // Проверяет обязательные поля. Возвращает данные формы или null при ошибке.
+  function validate() {
+    const data = Object.fromEntries(new FormData(form));
+    let ok = true;
+
+    // Отмечаем пустые обязательные поля.
+    ["name", "phone", "car", "service"].forEach((field) => {
+      const empty = !String(data[field] || "").trim();
+      form.elements[field].closest(".field").classList.toggle("is-invalid", empty);
+      if (empty) ok = false;
+    });
+
+    // В телефоне должно быть не меньше 10 цифр (скобки, пробелы и дефисы не считаются).
+    const digits = String(data.phone || "").replace(/\D/g, "");
+    if (data.phone && digits.length < 10) {
+      form.elements.phone.closest(".field").classList.add("is-invalid");
+      setStatus("Проверьте номер телефона.", "err");
+      return null;
+    }
+
+    if (!ok) {
+      setStatus("Заполните, пожалуйста, обязательные поля.", "err");
+      return null;
+    }
+    return data;
+  }
+
+  // Собирает текст заявки для сообщения в Telegram.
+  function buildMessage(data) {
+    return [
+      "Заявка с сайта " + SITE.name,
+      "Имя: " + data.name.trim(),
+      "Телефон: " + data.phone.trim(),
+      "Автомобиль: " + data.car.trim(),
+      "Услуга: " + SERVICE_NAMES[data.service],
+      data.comment && data.comment.trim() ? "Комментарий: " + data.comment.trim() : ""
+    ].filter(Boolean).join("\n");
+  }
+
+  // ЗАГЛУШКА (без сервера): копируем текст и открываем чат Telegram.
+  // Параметр ?text= вписывает текст в поле сообщения (в новых версиях Telegram);
+  // если он не сработает, текст уже лежит в буфере обмена — его можно вставить.
+  async function sendViaTelegramLink(text) {
+    try { await navigator.clipboard.writeText(text); } catch (e) { /* буфер недоступен — не страшно */ }
+    const url = "https://t.me/" + SITE.telegram + "?text=" + encodeURIComponent(text);
+    window.open(url, "_blank", "noopener");
+    setStatus("Открываем Telegram. Текст заявки скопирован — если поле пустое, вставьте его и отправьте.", "ok");
+  }
+
+  // РАБОЧИЙ ВАРИАНТ (когда будет сервер): отправка JSON на свой адрес.
+  async function sendViaEndpoint(data) {
+    const response = await fetch(SITE.form.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...data, serviceName: SERVICE_NAMES[data.service], text: buildMessage(data) })
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    setStatus("Спасибо! Заявка отправлена, мы скоро свяжемся с вами.", "ok");
+    form.reset();
+  }
+
+  // Прокручивает к форме и, если передан ключ услуги, выбирает её в списке.
+  function openOrder(serviceKey) {
+    closeMenus();
+    if (serviceKey) form.elements.service.value = serviceKey;
+    $("#order").scrollIntoView({ behavior: "smooth" });
+    // Ставим курсор в первое поле, не дёргая прокрутку повторно.
+    setTimeout(() => form.elements.name.focus({ preventScroll: true }), 500);
+  }
+
+  function initForm() {
+    // Все кнопки «Оставить заявку» / «Записаться» с атрибутом data-order.
+    // Значение атрибута (если есть) — ключ услуги для автозаполнения.
+    $$("[data-order]").forEach((btn) => {
+      btn.addEventListener("click", () => openOrder(btn.dataset.order));
+    });
+
+    // Убираем красную рамку, как только пользователь начал исправлять поле.
+    form.addEventListener("input", (e) => {
+      const field = e.target.closest(".field");
+      if (field) field.classList.remove("is-invalid");
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault(); // не перезагружаем страницу
+      const data = validate();
+      if (!data) return;
+
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        if (SITE.form.mode === "endpoint" && SITE.form.endpoint) {
+          await sendViaEndpoint(data);
+        } else {
+          await sendViaTelegramLink(buildMessage(data));
+        }
+      } catch (err) {
+        console.error(err);
+        setStatus("Не удалось отправить заявку. Напишите нам в Telegram: @" + SITE.telegram, "err");
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+
+  /* ======================================================================
+     7. Запуск
+     ====================================================================== */
+  applySettings();
+  initMenu();
+  initPortfolio();
+  initForm();
+  showPage();                                   // показываем страницу по текущему адресу
+  window.addEventListener("hashchange", showPage); // и при каждой смене адреса
+})();

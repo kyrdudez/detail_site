@@ -1,0 +1,363 @@
+/* ==========================================================================
+   styles.css — все стили сайта.
+   Порядок разделов:
+     1. Переменные темы (цвета, размеры)
+     2. Базовые стили и типографика
+     3. Общие блоки: контейнер, секции, кнопки
+     4. Шапка и меню (с выпадающим списком «Услуги»)
+     5. Страницы (показ/скрытие при переключении)
+     6. Главная: hero, карточки услуг, преимущества
+     7. Страница услуги: текст, этапы, блок цены
+     8. Портфолио: фильтры, плитки, заглушки
+     9. Форма заявки
+    10. Контакты и FAQ
+    11. Подвал
+    12. Адаптив (планшет и телефон)
+   ========================================================================== */
+
+
+/* ---------- 1. Переменные темы ----------
+   Меняя значения здесь, можно перекрасить весь сайт. */
+:root {
+  --bg: #0b0b0c;          /* основной фон страницы */
+  --bg-2: #121214;        /* фон «чередующихся» секций */
+  --surface: #17171a;     /* фон карточек и форм */
+  --surface-2: #1e1e22;   /* фон при наведении */
+  --line: #2a2a2f;        /* тонкие разделительные линии и рамки */
+  --text: #f4f4f5;        /* основной белый текст */
+  --muted: #a1a1aa;       /* второстепенный серый текст */
+  --error: #f08a8a;       /* цвет ошибок формы */
+  --success: #8fd19e;     /* цвет успешного сообщения */
+  --radius: 14px;         /* скругление углов карточек */
+  --container: 1180px;    /* максимальная ширина контента */
+  --header-h: 72px;       /* высота шапки (используется в отступах) */
+}
+
+
+/* ---------- 2. Базовые стили и типографика ---------- */
+
+/* Размеры элементов считаем вместе с рамками и отступами */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  /* Системный шрифт: хорошо читается и не требует загрузки */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; font-weight: 700; letter-spacing: -0.01em; }
+/* clamp() — размер плавно меняется между телефоном и десктопом */
+h1 { font-size: clamp(2.1rem, 5.5vw, 4.2rem); }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.6rem); }
+h3 { font-size: 1.25rem; }
+p  { margin: 0 0 1em; }
+
+.muted { color: var(--muted); }
+
+
+/* ---------- 3. Общие блоки ---------- */
+
+/* Центрированный контейнер с боковыми полями */
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+
+/* Секция страницы с вертикальными отступами */
+.section { padding: 88px 0; }
+/* Вариант секции с чуть более светлым фоном — для чередования */
+.section--alt { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section__head { max-width: 720px; margin-bottom: 40px; }
+
+/* Маленькая подпись над заголовком */
+.eyebrow { display: inline-block; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+
+/* Кнопка: по умолчанию белая с тёмным текстом */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 26px; border-radius: 999px;
+  font: inherit; font-weight: 600; font-size: 1rem;
+  border: 1px solid var(--text); background: var(--text); color: var(--bg);
+  cursor: pointer; transition: opacity .2s, border-color .2s;
+}
+.btn:hover { opacity: .85; }
+/* Вторичная кнопка: прозрачная с рамкой */
+.btn--ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.btn--ghost:hover { border-color: var(--text); opacity: 1; }
+
+
+/* ---------- 4. Шапка и меню ---------- */
+
+/* Шапка «прилипает» к верху и слегка размывает фон под собой */
+.header {
+  position: sticky; top: 0; z-index: 50; height: var(--header-h);
+  background: rgba(11, 11, 12, .88); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+
+/* Логотип: название компании + город мелко */
+.logo { font-weight: 800; font-size: 1.25rem; letter-spacing: .08em; text-transform: uppercase; line-height: 1.1; }
+.logo small { display: block; font-size: .62rem; font-weight: 500; letter-spacing: .2em; color: var(--muted); }
+
+.nav { display: flex; align-items: center; gap: 32px; }
+/* Пункт меню (ссылка или кнопка «Услуги») */
+.nav__link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 0;
+  color: var(--muted); font: inherit; font-weight: 500;
+  background: none; border: 0; cursor: pointer; transition: color .2s;
+}
+.nav__link:hover, .nav__link.is-active { color: var(--text); }
+
+/* Обёртка пункта с выпадающим списком */
+.nav__item { position: relative; }
+.nav__caret { width: 10px; height: 10px; transition: transform .2s; }
+
+/* Выпадающий список услуг: скрыт, появляется при наведении или классе .is-open */
+.dropdown {
+  position: absolute; top: 100%; left: -16px; min-width: 230px; padding: 8px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: .18s;
+}
+.dropdown a { display: block; padding: 10px 14px; border-radius: 10px; color: var(--muted); }
+.dropdown a:hover, .dropdown a.is-active { background: var(--surface-2); color: var(--text); }
+.nav__item:hover .dropdown,
+.nav__item.is-open .dropdown { opacity: 1; visibility: visible; transform: none; }
+.nav__item:hover .nav__caret,
+.nav__item.is-open .nav__caret { transform: rotate(180deg); }
+
+.header__cta { padding: 10px 20px; font-size: .95rem; }
+/* Кнопка «Оставить заявку» внутри мобильного меню — на десктопе скрыта */
+.nav__mobile-cta { display: none; }
+
+/* Кнопка-«бургер» для мобильного меню: три полоски из одного span и псевдоэлементов */
+.burger { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--text); cursor: pointer; }
+.burger span,
+.burger span::before,
+.burger span::after { content: ""; display: block; width: 18px; height: 2px; background: currentColor; margin: 0 auto; position: relative; }
+.burger span::before { position: absolute; top: -6px; }
+.burger span::after  { position: absolute; top: 6px; }
+
+
+/* ---------- 5. Страницы ----------
+   Все «страницы» лежат в одном index.html.
+   Видна только та, у которой script.js поставил класс .is-active. */
+.page { display: none; }
+.page.is-active { display: block; animation: fade .3s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Заголовочный блок внутренних страниц */
+.page-hero {
+  padding: 72px 0 48px; border-bottom: 1px solid var(--line);
+  background: radial-gradient(800px 300px at 85% 0%, rgba(255,255,255,.06), transparent 60%);
+}
+.page-hero p { color: var(--muted); max-width: 680px; font-size: 1.1rem; }
+.breadcrumbs { font-size: .9rem; color: var(--muted); margin-bottom: 18px; }
+.breadcrumbs a:hover { color: var(--text); }
+
+
+/* ---------- 6. Главная ---------- */
+
+/* Первый экран с мягкими световыми пятнами на фоне */
+.hero { position: relative; min-height: calc(90vh - var(--header-h)); display: flex; align-items: center; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(1000px 500px at 80% 20%, rgba(255,255,255,.07), transparent 60%),
+    radial-gradient(700px 400px at 10% 90%, rgba(255,255,255,.04), transparent 60%);
+}
+.hero__inner { position: relative; padding-top: 80px; padding-bottom: 80px; }
+.hero h1 { max-width: 880px; }
+.hero__lead { font-size: 1.2rem; color: var(--muted); max-width: 620px; margin-bottom: 36px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+/* Цифры под первым экраном */
+.hero__stats { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); max-width: 760px; }
+.hero__stats b { display: block; font-size: 1.8rem; }
+.hero__stats span { color: var(--muted); font-size: .95rem; }
+
+/* Сетка карточек услуг */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card {
+  display: flex; flex-direction: column; padding: 32px; min-height: 300px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: border-color .2s, transform .2s;
+}
+.card:hover { border-color: #4a4a52; transform: translateY(-3px); }
+.card__num { color: var(--muted); font-size: .85rem; letter-spacing: .1em; margin-bottom: 40px; }
+.card p { color: var(--muted); flex: 1; }  /* flex:1 прижимает низ карточки к краю */
+.card__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.price { font-weight: 700; font-size: 1.15rem; }
+/* Круглая стрелка в карточке, при наведении заливается белым */
+.arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: .2s; }
+.card:hover .arrow { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* Преимущества: сетка с линиями между ячейками
+   (зазор 1px + фон контейнера цвета линии = тонкие разделители) */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.feature { background: var(--bg-2); padding: 30px 26px; }
+.feature h3 { font-size: 1.1rem; }
+.feature p { color: var(--muted); margin: 0; font-size: .97rem; }
+
+
+/* ---------- 7. Страница услуги ---------- */
+
+/* Две колонки: текст слева, блок с ценой справа */
+.split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
+.prose p, .prose li { color: #d4d4d8; }
+.prose ul { padding-left: 20px; }
+.prose li { margin-bottom: 6px; }
+.prose h3 { margin-top: 28px; }
+
+/* Блок цены «прилипает» при прокрутке длинного текста */
+.price-box { position: sticky; top: calc(var(--header-h) + 24px); padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.price-box .price { font-size: 2.2rem; display: block; margin: 6px 0 14px; }
+.price-box ul { list-style: none; padding: 0; margin: 0 0 24px; }
+.price-box li { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+.price-box li b { color: var(--text); font-weight: 600; white-space: nowrap; }
+.price-box .btn { width: 100%; }
+
+/* Этапы работы: нумерация через CSS-счётчик (01, 02, ...) */
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.step { position: relative; padding: 28px 28px 28px 84px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.step::before { counter-increment: step; content: counter(step, decimal-leading-zero); position: absolute; left: 28px; top: 28px; font-weight: 700; color: var(--muted); }
+.step h3 { font-size: 1.1rem; }
+.step p { color: var(--muted); margin: 0; }
+
+
+/* ---------- 8. Портфолио ---------- */
+
+/* Кнопки-фильтры по услугам на странице «Наши работы» */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+.filter { padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: .95rem; cursor: pointer; }
+.filter:hover { color: var(--text); }
+.filter.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* Сетка плиток */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tile { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); margin: 0; }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.tile:hover img { transform: scale(1.04); }
+/* Подпись поверх фото с затемнением снизу */
+.tile__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; background: linear-gradient(transparent, rgba(0,0,0,.8)); }
+.tile__cap b { display: block; }
+.tile__cap span { font-size: .9rem; color: var(--muted); }
+
+/* Плитка-заглушка (пока нет фото): тёмный градиент, тонкая штриховка и иконка */
+.tile--ph { background: linear-gradient(135deg, #151518 0%, #1c1c20 50%, #151518 100%); display: grid; place-items: center; }
+.tile--ph::before {
+  content: ""; position: absolute; inset: 0; opacity: .5;
+  background-image: repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,.025) 22px 23px);
+}
+.tile--ph svg { width: 64px; height: 64px; color: #3a3a40; position: relative; }
+.tile--ph .tile__cap { background: none; }
+.tile--ph .tile__cap span { color: #6b6b73; }
+.gallery__more { margin-top: 32px; }
+
+
+/* ---------- 9. Форма заявки ---------- */
+
+/* Две колонки: текст слева, форма справа */
+.lead { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.form__full { grid-column: 1 / -1; }  /* поле на всю ширину формы */
+.field label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; outline: none; transition: border-color .2s;
+}
+.field textarea { min-height: 96px; resize: vertical; }
+/* Своя стрелка у выпадающего списка вместо системной */
+.field select {
+  appearance: none; padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--text); }
+/* Поле, не прошедшее проверку (класс ставит script.js) */
+.field.is-invalid input, .field.is-invalid select { border-color: var(--error); }
+.form .btn { width: 100%; }
+.form__note { font-size: .82rem; color: var(--muted); margin: 0; }
+.form__status { font-size: .95rem; margin: 0; min-height: 1.4em; }
+.form__status.ok  { color: var(--success); }
+.form__status.err { color: var(--error); }
+
+
+/* ---------- 10. Контакты и FAQ ---------- */
+.contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.contact-card { padding: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.contact-card .eyebrow { margin-bottom: 8px; }
+.contact-card b { font-size: 1.2rem; display: block; margin-bottom: 14px; word-break: break-word; }
+
+/* Вопросы-ответы на нативных <details>: раскрываются без JS */
+.faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }  /* убираем стандартный треугольник */
+.faq summary::after { content: "+"; color: var(--muted); font-size: 1.4rem; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { color: var(--muted); margin: 12px 0 0; max-width: 760px; }
+
+
+/* ---------- 11. Подвал ---------- */
+.footer { padding: 48px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+.footer__col { display: flex; flex-direction: column; gap: 8px; }
+.footer__col b { color: var(--text); margin-bottom: 4px; }
+.footer a:hover { color: var(--text); }
+.footer__bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .85rem; }
+
+
+/* ---------- 12. Адаптив ---------- */
+
+/* Планшет: по две колонки, текст и форма друг под другом */
+@media (max-width: 1000px) {
+  .cards, .gallery, .contact-cards { grid-template-columns: repeat(2, 1fr); }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .split, .lead { grid-template-columns: 1fr; gap: 36px; }
+  .price-box { position: static; }
+}
+
+/* Узкие экраны: меню прячется за «бургер» и выезжает справа на весь экран */
+@media (max-width: 860px) {
+  .burger { display: block; }
+  .header__cta { display: none; }
+  /* Высота задана явно, а не через bottom:0: backdrop-filter у шапки делает её
+     точкой отсчёта для fixed-элементов, и bottom:0 считался бы от низа шапки. */
+  .nav {
+    position: fixed; top: var(--header-h); left: 0; right: 0;
+    height: calc(100vh - var(--header-h)); height: calc(100dvh - var(--header-h));
+    flex-direction: column; align-items: stretch; gap: 0; padding: 16px 20px 32px;
+    background: var(--bg); overflow-y: auto;
+    transform: translateX(100%); transition: transform .25s;
+  }
+  /* Класс menu-open на body ставит script.js при нажатии на бургер */
+  body.menu-open .nav { transform: none; }
+  body.menu-open { overflow: hidden; }  /* запрещаем прокрутку страницы под меню */
+  .nav__link { width: 100%; padding: 16px 0; font-size: 1.2rem; color: var(--text); border-bottom: 1px solid var(--line); justify-content: space-between; }
+  /* В мобильном меню список услуг раскрывается по нажатию, а не по наведению */
+  .dropdown { position: static; opacity: 1; visibility: visible; transform: none; display: none; background: none; border: 0; padding: 4px 0 8px 12px; }
+  .nav__item:hover .dropdown { display: none; }
+  .nav__item.is-open .dropdown { display: block; }
+  .dropdown a { font-size: 1.05rem; padding: 12px 0; }
+  .nav__mobile-cta { display: inline-flex; margin-top: 24px; }
+}
+
+/* Телефон: всё в одну колонку, меньше отступы */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .section { padding: 64px 0; }
+  .cards, .gallery, .contact-cards, .features, .steps { grid-template-columns: 1fr; }
+  .form { grid-template-columns: 1fr; padding: 22px; }
+  .card { min-height: 0; padding: 26px; }
+  .card__num { margin-bottom: 24px; }
+  .step { padding: 24px 22px 24px 70px; }
+  .step::before { left: 22px; top: 24px; }
+  .hero__stats { gap: 28px; }
+  .hero__actions .btn { flex: 1 1 100%; }
+}
