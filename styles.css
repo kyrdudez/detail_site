@@ -30,7 +30,7 @@
   --success: #8fd19e;     /* цвет успешного сообщения */
   --radius: 14px;         /* скругление углов карточек */
   --container: 1180px;    /* максимальная ширина контента */
-  --header-h: 72px;       /* высота шапки (используется в отступах) */
+  --header-h: 120px;       /* высота шапки (используется в отступах) */
 }
 
 
@@ -105,7 +105,7 @@ p  { margin: 0 0 1em; }
 
 /* Логотип: название компании + город мелко */
 .header__logo { display: block; flex-shrink: 0; }
-.header__logo img { width: auto; height: 66px; }
+.header__logo img { width: auto; height: calc(var(--header-h) - 9px); }
 
 .nav { display: flex; align-items: center; gap: 32px; }
 /* Пункт меню (ссылка или кнопка «Услуги») */
@@ -325,6 +325,8 @@ p  { margin: 0 0 1em; }
 
 /* Узкие экраны: меню прячется за «бургер» и выезжает справа на весь экран */
 @media (max-width: 860px) {
+  :root { --header-h: 104px; }
+
   .burger { display: block; }
   .header__cta { display: none; }
   /* Высота задана явно, а не через bottom:0: backdrop-filter у шапки делает её
