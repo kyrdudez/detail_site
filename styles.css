@@ -104,8 +104,8 @@ p  { margin: 0 0 1em; }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
 /* Логотип: название компании + город мелко */
-.header__logo { display: block; width: clamp(190px, 64vw, 224px); flex-shrink: 0; }
-.header__logo img { width: 100%; height: auto; }
+.header__logo { display: block; flex-shrink: 0; }
+.header__logo img { width: auto; height: 66px; }
 
 .nav { display: flex; align-items: center; gap: 32px; }
 /* Пункт меню (ссылка или кнопка «Услуги») */
