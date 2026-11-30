@@ -214,6 +214,11 @@
       burger.setAttribute("aria-expanded", String(open));
     });
 
+    $("#nav").addEventListener("click", (event) => {
+      if (event.target.closest("a, [data-order]")) closeMenus();
+    });
+    window.matchMedia("(max-width: 860px)").addEventListener("change", closeMenus);
+
     // Клик мимо выпадающего списка закрывает его.
     document.addEventListener("click", (e) => {
       if (!servicesMenu.contains(e.target)) {
@@ -302,7 +307,10 @@
     $("[data-photo-prev]", photoViewer).addEventListener("click", () => showPhoto(photoIndex - 1));
     $("[data-photo-next]", photoViewer).addEventListener("click", () => showPhoto(photoIndex + 1));
     photoViewer.addEventListener("click", (event) => {
-      if (event.target === photoViewer) photoViewer.close();
+      if (event.target !== photoViewer) return;
+      const bounds = photoViewer.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) photoViewer.close();
     });
     photoViewer.addEventListener("keydown", (event) => {
       if (photoControls.hidden) return;
