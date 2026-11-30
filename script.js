@@ -46,7 +46,7 @@
       endpoint: "" // например: "https://ваш-домен.ru/api/lead"
     },
 
-    // Один объект на автомобиль. Индексы в services определяют, какие фото видны в услуге.
+    // Один объект на проект или подборку. Индексы в services определяют, какие фото видны в услуге.
     portfolio: [
       {
         title: "TENET",
@@ -59,6 +59,30 @@
           film: { text: "Бронирование плёнкой зон риска", photos: [0, 1, 2] },
           "headlight-film": { text: "Бронирование фар", photos: [2] }
         }
+      },
+      {
+        title: "Установка Aozoom A10",
+        photos: [
+          { src: "img/portfolio/biled/aozoom-headlight.webp", caption: "Фара белого автомобиля крупным планом" },
+          { src: "img/portfolio/biled/aozoom-second-angle.webp", caption: "Фара белого автомобиля с другого ракурса" }
+        ],
+        services: {
+          biled: { text: "Выполнили установку светодиодных Bi-LED-модулей Aozoom A10", photos: [0, 1] }
+        }
+      },
+      {
+        title: "Другие работы по фарам",
+        photos: [
+          { src: "img/portfolio/biled/lens-and-beam.webp", caption: "Фара крупным планом и свет на дороге" },
+          { src: "img/portfolio/biled/volkswagen.webp", caption: "Volkswagen в студии" },
+          { src: "img/portfolio/biled/lens-installation.webp", caption: "Световой модуль в разобранной фаре" },
+          { src: "img/portfolio/biled/headlight-comparison.webp", caption: "Два кадра фары крупным планом" },
+          { src: "img/portfolio/biled/headlight-film-process.webp", caption: "Нанесение защитной плёнки на фару" },
+          { src: "img/portfolio/biled/beam-adjustment.webp", caption: "Проверка светового пучка в боксе" }
+        ],
+        services: {
+          biled: { text: "Замена линз, настройка света и защита оптики", photos: [0, 1, 2, 3, 4, 5] }
+        }
       }
     ]
   };
@@ -69,7 +93,7 @@
     film: "Оклейка полиуретановой плёнкой",
     ceramic: "Керамика",
     soundproofing: "Шумоизоляция",
-    biled: "Замена Bi-LED-модулей в фарах",
+    biled: "Замена линз в фарах",
     tint: "Тонировка",
     optics: "Затемнение оптики",
     "headlight-film": "Бронирование фар",
