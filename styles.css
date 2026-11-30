@@ -275,16 +275,34 @@ p  { margin: 0 0 1em; }
 }
 .photo-viewer::backdrop { background: rgba(0,0,0,.86); }
 body:has(.photo-viewer[open]) { overflow: hidden; }
-.photo-viewer__header, .photo-viewer__controls {
+.photo-viewer__header {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
 }
 .photo-viewer__header h2 { margin: 0; font-size: 1.25rem; }
+.photo-viewer__stage { position: relative; margin: 12px 0; }
 .photo-viewer__image {
   display: block; width: 100%; height: clamp(120px, calc(100dvh - 230px), 820px);
-  object-fit: contain; margin: 12px 0; touch-action: pan-y pinch-zoom;
+  object-fit: contain; touch-action: pan-y pinch-zoom;
 }
-.photo-viewer__caption { margin: 0 0 12px; text-align: center; }
+.photo-viewer__caption { margin: 0; text-align: center; }
+.photo-viewer__controls {
+  position: absolute; inset: 0 8px; display: flex; align-items: center;
+  justify-content: space-between; pointer-events: none;
+}
 .photo-viewer__controls[hidden] { display: none; }
+.photo-viewer__arrow {
+  display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
+  border: 1px solid rgba(255,255,255,.65); border-radius: 50%;
+  background: rgba(0,0,0,.72); color: #fff; cursor: pointer; pointer-events: auto;
+}
+.photo-viewer__arrow:hover { background: #000; }
+.photo-viewer__arrow:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.photo-viewer__arrow::before {
+  content: ""; width: 12px; height: 12px;
+  border-top: 2px solid currentColor; border-right: 2px solid currentColor;
+}
+.photo-viewer__arrow[data-photo-prev]::before { transform: translateX(2px) rotate(-135deg); }
+.photo-viewer__arrow[data-photo-next]::before { transform: translateX(-2px) rotate(45deg); }
 
 
 /* ---------- 9. Форма заявки ---------- */

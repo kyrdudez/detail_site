@@ -24,7 +24,7 @@
   <meta name="description" content="Детейлинг DeMaks в Казани. Полировка, оклейка полиуретановой плёнкой, керамика, шумоизоляция, тонировка и работы с автомобильной оптикой.">
   <!-- Тёмный цвет панели браузера на телефонах -->
   <meta name="theme-color" content="#0b0b0c">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -610,12 +610,14 @@
       <h2 id="photo-title"></h2>
       <button type="button" class="btn btn--ghost" data-photo-close autofocus>Закрыть</button>
     </div>
-    <img class="photo-viewer__image" alt="">
-    <p class="photo-viewer__caption" aria-live="polite"></p>
-    <div class="photo-viewer__controls">
-      <button type="button" class="btn btn--ghost" data-photo-prev>Назад</button>
-      <button type="button" class="btn btn--ghost" data-photo-next>Далее</button>
+    <div class="photo-viewer__stage">
+      <img class="photo-viewer__image" alt="">
+      <div class="photo-viewer__controls" hidden>
+        <button type="button" class="photo-viewer__arrow" data-photo-prev aria-label="Предыдущее фото"></button>
+        <button type="button" class="photo-viewer__arrow" data-photo-next aria-label="Следующее фото"></button>
+      </div>
     </div>
+    <p class="photo-viewer__caption" aria-live="polite"></p>
   </dialog>
 
 
@@ -709,6 +711,6 @@
   </footer>
 
   <!-- Скрипт подключён в конце, чтобы вся разметка уже была загружена -->
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

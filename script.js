@@ -53,7 +53,7 @@
         photos: [
           { src: "img/portfolio/tenet-front.webp", caption: "Общий вид автомобиля" },
           { src: "img/portfolio/tenet-hood.webp", caption: "Капот крупным планом" },
-          { src: "img/portfolio/tenet-headlight.webp", caption: "Фара крупным планом" }
+          { src: "img/portfolio/tenet-headlight-detail.webp", caption: "Фара крупным планом" }
         ],
         services: {
           film: { text: "Бронирование плёнкой зон риска", photos: [0, 1, 2] },
