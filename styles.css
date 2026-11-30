@@ -259,6 +259,33 @@ p  { margin: 0 0 1em; }
 .tile--ph .tile__cap { background: none; }
 .gallery__more { margin-top: 32px; }
 
+.tile--case {
+  display: block; width: 100%; padding: 0; font: inherit; color: var(--text);
+  text-align: left; cursor: pointer;
+}
+.tile--case img { object-position: center 68%; }
+.tile--case .tile__cap { background: linear-gradient(transparent, rgba(0,0,0,.9)); }
+.tile--case .tile__cap span { display: block; color: #f0f0f0; }
+.tile--case:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.photo-viewer {
+  width: min(960px, calc(100% - 24px)); max-height: calc(100dvh - 24px);
+  padding: clamp(12px, 3vw, 24px); color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: var(--radius); overscroll-behavior: contain;
+}
+.photo-viewer::backdrop { background: rgba(0,0,0,.86); }
+body:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-viewer__header, .photo-viewer__controls {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.photo-viewer__header h2 { margin: 0; font-size: 1.25rem; }
+.photo-viewer__image {
+  display: block; width: 100%; height: clamp(120px, calc(100dvh - 230px), 820px);
+  object-fit: contain; margin: 12px 0; touch-action: pan-y pinch-zoom;
+}
+.photo-viewer__caption { margin: 0 0 12px; text-align: center; }
+.photo-viewer__controls[hidden] { display: none; }
+
 
 /* ---------- 9. Форма заявки ---------- */
 

@@ -46,19 +46,21 @@
       endpoint: "" // например: "https://ваш-домен.ru/api/lead"
     },
 
-    // Портфолио. Положите фото в img/portfolio/<папка услуги>/ и добавьте строку:
-    //   { src: "img/portfolio/film/bmw-x5.jpg", title: "BMW X5", text: "Полиуретан, весь кузов" }
-    // Пока список пуст, вместо фото показываются тёмные плитки-заглушки.
-    portfolio: {
-      polish: [],
-      film: [],
-      ceramic: [],
-      soundproofing: [],
-      biled: [],
-      tint: [],
-      optics: [],
-      "headlight-film": []
-    }
+    // Один объект на автомобиль. Индексы в services определяют, какие фото видны в услуге.
+    portfolio: [
+      {
+        title: "TENET",
+        photos: [
+          { src: "img/portfolio/tenet-front.webp", caption: "Общий вид автомобиля" },
+          { src: "img/portfolio/tenet-hood.webp", caption: "Капот крупным планом" },
+          { src: "img/portfolio/tenet-headlight.webp", caption: "Фара крупным планом" }
+        ],
+        services: {
+          film: { text: "Бронирование плёнкой зон риска", photos: [0, 1, 2] },
+          "headlight-film": { text: "Бронирование фар", photos: [2] }
+        }
+      }
+    ]
   };
 
   // Названия услуг для подписей в галерее и заявок.
@@ -210,47 +212,95 @@
     '<path d="M3 13l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 5v4a1 1 0 0 1-1 1h-1a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H4a1 1 0 0 1-1-1z"/>' +
     '<path d="M3 13h18"/></svg>';
 
-  // В общей галерее чередуем фото разных услуг и показываем пустые категории в конце.
   function getTiles(key) {
-    const keys = key === "all" ? Object.keys(SITE.portfolio) : [key];
-    const groups = keys.map((service) => {
-      const photos = SITE.portfolio[service] || [];
-      return photos.map((photo) => ({ ...photo, service }));
+    const cases = SITE.portfolio.filter((work) => key === "all" || work.services[key]);
+    const tiles = cases.map((work) => {
+      if (key === "all") {
+        return { title: work.title, photos: work.photos, text: Object.values(work.services).map((entry) => entry.text).join(" · ") };
+      }
+      const service = work.services[key];
+      return { title: work.title, photos: service.photos.map((index) => work.photos[index]), text: service.text };
     });
-    const tiles = [];
-    const max = Math.max(...groups.map((group) => group.length));
-    for (let i = 0; i < max; i++) {
-      groups.forEach((group) => {
-        if (group[i]) tiles.push(group[i]);
-      });
-    }
-    keys.forEach((service, index) => {
-      if (!groups[index].length) tiles.push({ placeholder: true, service });
-    });
-    return tiles;
+    if (tiles.length) return tiles;
+    return [{ placeholder: true, service: key }];
   }
 
-  // Возвращает HTML одной плитки.
-  function tileHtml(tile) {
-    const serviceName = SERVICE_NAMES[tile.service];
+  function tileHtml(tile, index) {
     if (tile.placeholder) {
+      const label = tile.service === "all" ? "Наши работы" : SERVICE_NAMES[tile.service];
       return '<figure class="tile tile--ph">' + CAR_ICON +
-        '<figcaption class="tile__cap"><b>' + serviceName + '</b><span>Фотографии пока не добавлены</span></figcaption></figure>';
+        '<figcaption class="tile__cap"><b>' + label + '</b><span>Фотографии пока не добавлены</span></figcaption></figure>';
     }
-    // loading="lazy" — фото грузятся только когда до них долистали.
-    return '<figure class="tile">' +
-      '<img src="' + escapeHtml(tile.src) + '" alt="' + escapeHtml(tile.title || serviceName) + '" loading="lazy">' +
-      '<figcaption class="tile__cap"><b>' + escapeHtml(tile.title || serviceName) + '</b>' +
-      '<span>' + escapeHtml(tile.text || serviceName) + '</span></figcaption></figure>';
+
+    const count = tile.photos.length;
+    const photoLabel = count === 1 ? "Открыть фото" : count + " фото";
+    return '<button type="button" class="tile tile--case" data-photo-case="' + index + '" aria-haspopup="dialog">' +
+      '<img src="' + escapeHtml(tile.photos[0].src) + '" alt="" loading="lazy">' +
+      '<span class="tile__cap"><b>' + escapeHtml(tile.title) + '</b>' +
+      '<span>' + escapeHtml(tile.text) + '</span><span>' + photoLabel + '</span></span></button>';
   }
 
-  // Заполняет контейнер плитками. data-limit ограничивает их количество.
+  const photoViewer = $("#photo-viewer");
+  const photoImage = $(".photo-viewer__image", photoViewer);
+  const photoCaption = $(".photo-viewer__caption", photoViewer);
+  const photoControls = $(".photo-viewer__controls", photoViewer);
+  let currentWork;
+  let photoIndex = 0;
+  let touchStart;
+
+  function showPhoto(index) {
+    const count = currentWork.photos.length;
+    photoIndex = (index + count) % count;
+    const photo = currentWork.photos[photoIndex];
+    photoImage.src = photo.src;
+    photoImage.alt = currentWork.title + " — " + photo.caption;
+    photoCaption.textContent = count > 1 ? (photoIndex + 1) + " из " + count + " · " + photo.caption : photo.caption;
+  }
+
   function renderGallery(container, key) {
     const limit = Number(container.dataset.limit) || Infinity;
-    container.innerHTML = getTiles(key).slice(0, limit).map(tileHtml).join("");
+    const tiles = getTiles(key).slice(0, limit);
+    container.innerHTML = tiles.map(tileHtml).join("");
+    $$("[data-photo-case]", container).forEach((button) => {
+      button.addEventListener("click", () => {
+        currentWork = tiles[Number(button.dataset.photoCase)];
+        $("#photo-title").textContent = currentWork.title;
+        photoControls.hidden = currentWork.photos.length < 2;
+        showPhoto(0);
+        photoViewer.showModal();
+      });
+    });
   }
 
   function initPortfolio() {
+    $("[data-photo-close]", photoViewer).addEventListener("click", () => photoViewer.close());
+    $("[data-photo-prev]", photoViewer).addEventListener("click", () => showPhoto(photoIndex - 1));
+    $("[data-photo-next]", photoViewer).addEventListener("click", () => showPhoto(photoIndex + 1));
+    photoViewer.addEventListener("click", (event) => {
+      if (event.target === photoViewer) photoViewer.close();
+    });
+    photoViewer.addEventListener("keydown", (event) => {
+      if (photoControls.hidden) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        showPhoto(photoIndex + (event.key === "ArrowRight" ? 1 : -1));
+      }
+    });
+    photoImage.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch" && event.isPrimary && !photoControls.hidden) {
+        touchStart = { x: event.clientX, y: event.clientY };
+      }
+    });
+    photoImage.addEventListener("pointerup", (event) => {
+      if (event.pointerType !== "touch" || !event.isPrimary || !touchStart) return;
+      const dx = event.clientX - touchStart.x;
+      const dy = event.clientY - touchStart.y;
+      touchStart = undefined;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) showPhoto(photoIndex + (dx < 0 ? 1 : -1));
+    });
+    photoImage.addEventListener("pointercancel", () => { touchStart = undefined; });
+    photoViewer.addEventListener("close", () => { touchStart = undefined; });
+
     // Все галереи на страницах: ключ услуги берётся из data-gallery.
     $$("[data-gallery]").forEach((el) => renderGallery(el, el.dataset.gallery));
 
