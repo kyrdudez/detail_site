@@ -50,20 +50,27 @@
     //   { src: "img/portfolio/film/bmw-x5.jpg", title: "BMW X5", text: "Полиуретан, весь кузов" }
     // Пока список пуст, вместо фото показываются тёмные плитки-заглушки.
     portfolio: {
-      ceramic: [],
+      polish: [],
       film: [],
-      tint: []
-    },
-
-    // Сколько плиток-заглушек показывать на услугу, пока нет фото.
-    placeholdersPerService: 6
+      ceramic: [],
+      soundproofing: [],
+      biled: [],
+      tint: [],
+      optics: [],
+      "headlight-film": []
+    }
   };
 
-  // Названия услуг: ключ (как в настройках и в форме) → текст для людей.
+  // Названия услуг для подписей в галерее и заявок.
   const SERVICE_NAMES = {
+    polish: "Полировка",
+    film: "Оклейка полиуретановой плёнкой",
     ceramic: "Керамика",
-    film: "Оклейка плёнкой",
+    soundproofing: "Шумоизоляция",
+    biled: "Замена Bi-LED-модулей в фарах",
     tint: "Тонировка",
+    optics: "Затемнение оптики",
+    "headlight-film": "Бронирование фар",
     other: "Другое / не знаю"
   };
 
@@ -203,34 +210,23 @@
     '<path d="M3 13l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 5v4a1 1 0 0 1-1 1h-1a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H4a1 1 0 0 1-1-1z"/>' +
     '<path d="M3 13h18"/></svg>';
 
-  // Собирает список плиток для услуги (или для всех услуг, если key = "all").
-  // Если фото у услуги нет, возвращает заглушки.
+  // В общей галерее чередуем фото разных услуг и показываем пустые категории в конце.
   function getTiles(key) {
     const keys = key === "all" ? Object.keys(SITE.portfolio) : [key];
-    let tiles = [];
-
-    keys.forEach((k) => {
-      const photos = SITE.portfolio[k] || [];
-      if (photos.length) {
-        // Есть фото: берём их и запоминаем услугу для подписи.
-        tiles = tiles.concat(photos.map((p) => ({ ...p, service: k })));
-      } else {
-        // Фото нет: создаём заглушки.
-        for (let i = 0; i < SITE.placeholdersPerService; i++) {
-          tiles.push({ placeholder: true, service: k });
-        }
-      }
+    const groups = keys.map((service) => {
+      const photos = SITE.portfolio[service] || [];
+      return photos.map((photo) => ({ ...photo, service }));
     });
-
-    // На «Все работы» перемешиваем услуги по очереди (керамика, плёнка, тонировка, …),
-    // чтобы в первых плитках были видны все направления.
-    if (key === "all") {
-      const groups = keys.map((k) => tiles.filter((t) => t.service === k));
-      const mixed = [];
-      const max = Math.max(...groups.map((g) => g.length));
-      for (let i = 0; i < max; i++) groups.forEach((g) => { if (g[i]) mixed.push(g[i]); });
-      tiles = mixed;
+    const tiles = [];
+    const max = Math.max(...groups.map((group) => group.length));
+    for (let i = 0; i < max; i++) {
+      groups.forEach((group) => {
+        if (group[i]) tiles.push(group[i]);
+      });
     }
+    keys.forEach((service, index) => {
+      if (!groups[index].length) tiles.push({ placeholder: true, service });
+    });
     return tiles;
   }
 
@@ -239,7 +235,7 @@
     const serviceName = SERVICE_NAMES[tile.service];
     if (tile.placeholder) {
       return '<figure class="tile tile--ph">' + CAR_ICON +
-        '<figcaption class="tile__cap"><b>' + serviceName + '</b><span>Фото скоро появится</span></figcaption></figure>';
+        '<figcaption class="tile__cap"><b>' + serviceName + '</b><span>Фотографии пока не добавлены</span></figcaption></figure>';
     }
     // loading="lazy" — фото грузятся только когда до них долистали.
     return '<figure class="tile">' +
@@ -260,9 +256,14 @@
 
     // Фильтры на странице «Наши работы».
     const worksGallery = $("#works-gallery");
-    $$("#filters .filter").forEach((btn) => {
+    const filters = $$("#filters .filter");
+    filters.forEach((btn) => {
       btn.addEventListener("click", () => {
-        $$("#filters .filter").forEach((b) => b.classList.toggle("is-active", b === btn));
+        filters.forEach((filter) => {
+          const active = filter === btn;
+          filter.classList.toggle("is-active", active);
+          filter.setAttribute("aria-pressed", String(active));
+        });
         renderGallery(worksGallery, btn.dataset.filter);
       });
     });
