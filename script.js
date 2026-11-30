@@ -30,7 +30,7 @@
     // Цены «от …» в рублях для каждой услуги.
     prices: {
       ceramic: 10000,
-      film: 40000,
+      film: 20000,
       tint: 5000
     },
 
@@ -107,7 +107,7 @@
     $$("[data-brand]").forEach((el) => { el.textContent = SITE.name; });
     $$("[data-city]").forEach((el) => { el.textContent = SITE.city; });
 
-    // Цены: <span data-price="film"> → «от 40 000 ₽».
+    // Цены: <span data-price="film"> → «от 20 000 ₽».
     $$("[data-price]").forEach((el) => {
       const price = SITE.prices[el.dataset.price];
       if (price) el.textContent = formatPrice(price);

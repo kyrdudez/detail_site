@@ -223,6 +223,36 @@ p  { margin: 0 0 1em; }
 .price-box li b { color: var(--text); font-weight: 600; white-space: nowrap; }
 .price-box .btn { width: 100%; }
 
+/* Сравнение комплексов оклейки */
+.package-table-frame {
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  background: var(--surface);
+}
+.package-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.package-table th, .package-table td {
+  padding: 14px 12px; text-align: center; border-bottom: 1px solid var(--line);
+}
+.package-table thead { background: var(--surface-2); }
+.package-table thead th:first-child { width: 40%; }
+.package-table th:first-child { text-align: left; overflow-wrap: anywhere; }
+.package-table tbody th { font-weight: 500; }
+.package-table tbody tr:last-child > * { border-bottom: 0; }
+.package-table__name { display: block; font-size: .9rem; font-weight: 500; color: var(--muted); }
+.package-table thead strong { font-size: clamp(1rem, 2.4vw, 1.5rem); white-space: nowrap; }
+.package-table-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px; margin-top: 20px;
+}
+.package-table-footer p { margin: 0; }
+
+@media (max-width: 640px) {
+  .package-table th, .package-table td { padding: 10px 3px; font-size: .82rem; }
+  .package-table th:first-child { padding-left: 8px; }
+  .package-table thead th:first-child { width: 38%; }
+  .package-table thead strong { font-size: clamp(.72rem, 3.35vw, .95rem); }
+  .package-table__name { display: none; }
+}
+
 /* Этапы работы: нумерация через CSS-счётчик (01, 02, ...) */
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .step { position: relative; padding: 28px 28px 28px 84px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
