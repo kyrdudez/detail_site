@@ -498,3 +498,33 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
 .contact-method small { display: block; color: var(--muted); }
 .studio-map { margin-top: 48px; }
 .studio-map iframe { display: block; width: 100%; height: clamp(280px,40vw,420px); border: 0; border-radius: var(--radius); margin-bottom: 16px; }
+
+.mobile-review { display: none; }
+@media (max-width: 860px) {
+  html { scroll-behavior: auto; overflow-x: clip; overscroll-behavior-x: none; }
+  body { overflow-x: clip; }
+  :root { --header-h: 68px; }
+  .header.is-compact { --header-h: 52px; }
+  .nav { display: none; position: absolute; transform: none; }
+  body.menu-open .nav { display: flex; }
+  .page[data-page="/"] .studio-map > .btn { display: none; }
+  .photo-viewer[open] {
+    position: fixed; inset: 0; margin: auto; width: 100%; max-width: 100%;
+    height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0;
+    display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: 8px;
+    padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));
+  }
+  .photo-viewer__stage { min-width: 0; min-height: 0; margin: 0; }
+  .photo-viewer__image { height: 100%; width: 100%; object-fit: contain; }
+  .mobile-review { display: block; margin-bottom: 8px; }
+  .mobile-review a { display: inline-block; padding-block: 4px; font-size: .9rem; }
+  .home-reviews { display: none; }
+}
+@media (max-width: 640px) {
+  .home-intro { padding-block: 12px; gap: 10px; }
+  .home-intro h1 { max-width: none; font-size: clamp(1.65rem,6.7vw,2.1rem); margin-bottom: 6px; }
+  .home-intro p { font-size: .94rem; line-height: 1.35; margin-bottom: 4px; }
+  .home-intro .eyebrow { margin-bottom: 4px; }
+  .home-intro .btn { padding: 8px 18px; }
+  .home-intro img { height: min(32svh,260px); object-fit: contain; }
+}

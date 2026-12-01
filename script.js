@@ -152,6 +152,10 @@
   }
 
   // Показывает страницу, соответствующую текущему адресу.
+  const mobileLayout = window.matchMedia("(max-width: 860px)");
+  function resetMobilePosition() {
+    window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+  }
   function showPage() {
     const route = currentRoute();
     const pages = $$(".page");
@@ -170,7 +174,12 @@
 
     // После перехода закрываем меню и поднимаемся к началу страницы.
     closeMenus();
-    window.scrollTo({ top: 0, behavior: "instant" });
+    if (mobileLayout.matches) {
+      resetMobilePosition();
+      requestAnimationFrame(resetMobilePosition);
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   }
 
 
@@ -366,6 +375,27 @@
   /* ======================================================================
      7. Запуск
      ====================================================================== */
+  const header = $(".header");
+  function syncMobileHeader() {
+    if (!mobileLayout.matches || window.scrollY < 8) header.classList.remove("is-compact");
+    else if (window.scrollY > 60) header.classList.add("is-compact");
+  }
+  function configureMobileNavigation() {
+    history.scrollRestoration = mobileLayout.matches ? "manual" : "auto";
+    syncMobileHeader();
+  }
+  configureMobileNavigation();
+  mobileLayout.addEventListener("change", configureMobileNavigation);
+  window.addEventListener("scroll", syncMobileHeader, { passive: true });
+  document.addEventListener("click", (event) => {
+    if (!mobileLayout.matches) return;
+    const link = event.target.closest('a[href^="#/"]');
+    if (link && link.hash.slice(1) === currentRoute()) {
+      event.preventDefault();
+      closeMenus();
+      resetMobilePosition();
+    }
+  });
   applySettings();
   initMenu();
   initPortfolio();
