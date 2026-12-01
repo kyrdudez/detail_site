@@ -484,7 +484,17 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
   .home-care__links { gap: 0; }
 }
 
-/* Пробный фон страницы оклейки полиуретановой плёнкой. */
-.page[data-page="/uslugi/plenka"] > :is(.page-hero, .section) {
+/* Графитовый фон тёмных секций сайта. */
+.page > :is(.page-hero, .section):not(.home-packages), #order, .page[data-page="/"] > :is(.home-care, .home-visit) {
   background-image: linear-gradient(180deg, #0b0b0c, #171719);
 }
+
+.home-reviews { padding-bottom: 24px; }
+.home-reviews a { display: inline-block; padding-block: 10px; text-decoration: underline; text-underline-offset: .25em; }
+.contact-methods { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 12px; }
+.contact-method { display: flex; align-items: center; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.contact-method:is(:hover,:focus-visible) { background: var(--surface-2); }
+.contact-method svg { width: 28px; height: 28px; flex: none; }
+.contact-method small { display: block; color: var(--muted); }
+.studio-map { margin-top: 48px; }
+.studio-map iframe { display: block; width: 100%; height: clamp(280px,40vw,420px); border: 0; border-radius: var(--radius); margin-bottom: 16px; }

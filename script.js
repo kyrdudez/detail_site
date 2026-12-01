@@ -24,8 +24,7 @@
     name: "DeMaks",
     city: "Казань",
 
-    // Имя пользователя в Telegram БЕЗ «@» (ЗАГЛУШКА — заменить на настоящее).
-    telegram: "your_telegram",
+    telegramUrl: "https://t.me/+79600348886",
 
     // Цены «от …» в рублях для каждой услуги.
     prices: {
@@ -142,9 +141,9 @@
     });
 
     // Ссылки и подписи Telegram.
-    const tgUrl = "https://t.me/" + SITE.telegram;
+    const tgUrl = SITE.telegramUrl;
     $$("[data-tg-link]").forEach((el) => { el.href = tgUrl; });
-    $$("[data-tg-handle]").forEach((el) => { el.textContent = "@" + SITE.telegram; });
+    $$("[data-tg-handle]").forEach((el) => { el.textContent = "Telegram"; });
 
     // Текущий год в подвале.
     $("#year").textContent = new Date().getFullYear();
@@ -418,8 +417,8 @@
   // если он не сработает, текст уже лежит в буфере обмена — его можно вставить.
   async function sendViaTelegramLink(text) {
     try { await navigator.clipboard.writeText(text); } catch (e) { /* буфер недоступен — не страшно */ }
-    const url = "https://t.me/" + SITE.telegram + "?text=" + encodeURIComponent(text);
-    window.open(url, "_blank", "noopener");
+    const url = SITE.telegramUrl + "?text=" + encodeURIComponent(text);
+    window.location.assign(url);
     setStatus("Открываем Telegram. Текст заявки скопирован — если поле пустое, вставьте его и отправьте.", "ok");
   }
 
@@ -472,7 +471,7 @@
         }
       } catch (err) {
         console.error(err);
-        setStatus("Не удалось отправить заявку. Напишите нам в Telegram: @" + SITE.telegram, "err");
+        setStatus("Не удалось отправить заявку. Позвоните по номеру +7 (960) 034-88-86.", "err");
       } finally {
         button.disabled = false;
       }
