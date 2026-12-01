@@ -63,11 +63,11 @@
         <a href="#/kontakty" class="nav__link" data-route="/kontakty">Контакты</a>
 
         <!-- Эта кнопка видна только в мобильном меню -->
-        <button class="btn nav__mobile-cta" type="button" data-order>Оставить заявку</button>
+        <button class="btn nav__mobile-cta" type="button" data-order>Связаться со студией</button>
       </nav>
 
       <!-- Кнопка заявки справа (на десктопе) -->
-      <button class="btn btn--ghost header__cta" type="button" data-order>Оставить заявку</button>
+      <button class="btn btn--ghost header__cta" type="button" data-order>Связаться со студией</button>
 
       <!-- Кнопка мобильного меню -->
       <button class="burger" type="button" id="burger" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false"><span></span></button>
@@ -139,7 +139,11 @@
           <div class="gallery__more"><a class="btn btn--ghost" href="#/raboty">Все работы</a></div>
         </div>
       </div>
-      <div class="container home-visit"><div><h2>Приезжайте в DeMaks</h2><p>Казань, ул. Голубятникова, 24а</p></div><a class="btn btn--ghost" href="#/kontakty">Контакты студии</a></div>
+      <div class="container studio-map"><h2>Приезжайте в DeMaks</h2><p>Казань, ул. Голубятникова, 24а</p>
+        <iframe title="DeMaks Garage на Яндекс Картах" loading="lazy" src="https://yandex.ru/map-widget/v1/?mode=search&amp;oid=49340264527&amp;ol=biz&amp;z=16"></iframe>
+        <a class="btn btn--ghost" href="https://yandex.ru/navi/org/demaks_garage/49340264527">Открыть в Яндекс Картах</a>
+        <a class="btn btn--ghost" href="#/kontakty">Контакты студии</a>
+      </div>
     </section>
 
 
@@ -264,7 +268,7 @@
           </div>
           <div class="package-table-footer">
             <p>Гарантия на оклейку — <strong>1 год</strong></p>
-            <button class="btn" type="button" data-order="film">Оставить заявку</button>
+            <button class="btn" type="button" data-order="film">Связаться со студией</button>
           </div>
         </div>
       </section>
@@ -604,13 +608,12 @@
         <div class="container">
           <div class="breadcrumbs"><a href="#/">Главная</a> / Контакты</div>
           <h1>Контакты</h1>
-          <p>Позвоните или пришлите в Telegram марку и модель автомобиля. Подскажем стоимость и сроки.</p>
+          <p>Напишите нам удобным вам способом и укажите марку и модель автомобиля. Подскажем стоимость и сроки.</p>
         </div>
       </div>
       <div class="section">
         <div class="container">
           <div class="contact-methods">
-              <a class="contact-method" href="tel:+79600348886"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 2-2 3-4 2C10 19 5 14 3 7c-1-2 0-4 2-4Z"/></svg><span><b>+7 (960) 034-88-86</b><small>Позвонить</small></span></a>
               <a class="contact-method" href="https://t.me/+79600348886"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 10 20-7-4 18-6-5-3 3v-6l9-7-11 6Z"/></svg><span><b>Telegram</b><small>Написать по номеру</small></span></a>
               <a class="contact-method" href="https://max.ru/join/_CA6IK-OHV0x5eO2wnHFIo_G1dUO2nP7iGwFoM-RIpA"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1-5a9 9 0 1 1 4 5Z"/><circle cx="13" cy="11" r="3"/></svg><span><b>MAX</b><small>Открыть группу</small></span></a>
               <a class="contact-method" href="https://www.avito.ru/kazan/predlozheniya_uslug/okleyka_avto_210mikron_bronirovanie_zony_riska_1780126453"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><g fill="currentColor" stroke="none"><circle cx="8" cy="14" r="6"/><circle cx="16" cy="6" r="4"/><circle cx="19" cy="15" r="3"/><circle cx="15" cy="20" r="2"/></g></svg><span><b>Авито</b><small>Перейти к объявлению</small></span></a>
@@ -626,7 +629,7 @@
       <div class="section section--alt">
         <div class="container faq">
           <div class="section__head"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2></div>
-          <details><summary>Сколько стоит работа на мою машину?</summary><p>Цена зависит от размера автомобиля, состояния кузова и выбранных материалов. Оставьте заявку — мы уточним детали и назовём точную стоимость.</p></details>
+          <details><summary>Сколько стоит работа на мою машину?</summary><p>Цена зависит от размера автомобиля, состояния кузова и выбранных материалов. Напишите нам — мы уточним детали и назовём точную стоимость.</p></details>
           <details><summary>Можно ли снять плёнку потом?</summary><p>Да. Качественная плёнка снимается без вреда для заводского лака, если краска не перекрашивалась.</p></details>
           <details><summary>Сколько времени занимает работа?</summary><p>От пары часов для тонировки до недели для полной оклейки кузова. Сроки называем заранее.</p></details>
         </div>
@@ -652,57 +655,16 @@
 
 
   <!-- ================= ФОРМА ЗАЯВКИ (общая для всех страниц) ================= -->
-  <section class="section" id="order">
-    <div class="container lead">
-      <div>
-        <span class="eyebrow">Заявка</span>
-        <h2>Рассчитаем стоимость для вашего автомобиля</h2>
-        <p class="muted">Заполните форму — заявка уйдёт нам в Telegram, и мы ответим в течение рабочего дня.</p>
-        <p class="muted">Или напишите напрямую: <a href="https://t.me/+79600348886" data-tg-link data-tg-handle target="_blank" rel="noopener">Telegram</a></p>
-      </div>
-
-      <!-- novalidate: проверку полей делает script.js, чтобы показывать свои сообщения -->
-      <form class="form" id="order-form" novalidate>
-        <div class="field">
-          <label for="f-name">Имя</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
-        </div>
-        <div class="field">
-          <label for="f-phone">Телефон</label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
-        </div>
-        <div class="field">
-          <label for="f-car">Автомобиль</label>
-          <input id="f-car" name="car" type="text" placeholder="Марка, модель, год" required>
-        </div>
-        <div class="field">
-          <label for="f-service">Услуга</label>
-          <!-- value совпадает с ключами услуг в script.js -->
-          <select id="f-service" name="service" required>
-            <option value="" disabled selected>Выберите услугу</option>
-            <option value="polish">Полировка</option>
-            <option value="film">Оклейка полиуретановой плёнкой</option>
-            <option value="ceramic">Керамика</option>
-            <option value="soundproofing">Шумоизоляция</option>
-            <option value="biled">Замена линз в фарах</option>
-            <option value="tint">Тонировка</option>
-            <option value="optics">Затемнение оптики</option>
-            <option value="headlight-film">Бронирование фар</option>
-            <option value="windshield">Бронирование лобового стекла</option>
-            <option value="other">Другое / не знаю</option>
-          </select>
-        </div>
-        <div class="field form__full">
-          <label for="f-comment">Комментарий (необязательно)</label>
-          <textarea id="f-comment" name="comment" placeholder="Например: защитить капот и фары"></textarea>
-        </div>
-        <div class="form__full">
-          <button class="btn" type="submit">Отправить в Telegram</button>
-        </div>
-        <!-- Сюда script.js выводит результат отправки -->
-        <p class="form__status form__full" id="form-status" role="status" aria-live="polite"></p>
-        <p class="form__note form__full">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
-      </form>
+  <section class="section" id="order" aria-labelledby="order-title">
+    <div class="container">
+      <h2 id="order-title" tabindex="-1">Контакты</h2>
+      <p>Выберите удобный способ связи и напишите нам.</p>
+      <div class="contact-methods">
+              <a class="contact-method" href="https://t.me/+79600348886"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 10 20-7-4 18-6-5-3 3v-6l9-7-11 6Z"/></svg><span><b>Telegram</b><small>Написать по номеру</small></span></a>
+              <a class="contact-method" href="https://max.ru/join/_CA6IK-OHV0x5eO2wnHFIo_G1dUO2nP7iGwFoM-RIpA"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1-5a9 9 0 1 1 4 5Z"/><circle cx="13" cy="11" r="3"/></svg><span><b>MAX</b><small>Открыть группу</small></span></a>
+              <a class="contact-method" href="https://www.avito.ru/kazan/predlozheniya_uslug/okleyka_avto_210mikron_bronirovanie_zony_riska_1780126453"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><g fill="currentColor" stroke="none"><circle cx="8" cy="14" r="6"/><circle cx="16" cy="6" r="4"/><circle cx="19" cy="15" r="3"/><circle cx="15" cy="20" r="2"/></g></svg><span><b>Авито</b><small>Перейти к объявлению</small></span></a>
+              <a class="contact-method" href="https://vk.ru/club230356070"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><text x="1" y="17" font-size="15" font-weight="800" fill="currentColor" stroke="none">VK</text></svg><span><b>ВКонтакте</b><small>Открыть сообщество</small></span></a>
+          </div>
     </div>
   </section>
 
@@ -743,6 +705,6 @@
   </footer>
 
   <!-- Скрипт подключён в конце, чтобы вся разметка уже была загружена -->
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
