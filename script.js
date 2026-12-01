@@ -353,6 +353,7 @@
           filter.setAttribute("aria-pressed", String(active));
         });
         renderGallery(worksGallery, btn.dataset.filter);
+        if (mobileLayout.matches) worksGallery.scrollIntoView({ block: "start" });
       });
     });
   }

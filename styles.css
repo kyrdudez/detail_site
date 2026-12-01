@@ -530,5 +530,5 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
 }
 
 @media (max-width: 860px) {
-  #order-title { scroll-margin-top: calc(var(--header-h) + 8px); }
+  #order-title, #works-gallery { scroll-margin-top: calc(var(--header-h) + 8px); }
 }
