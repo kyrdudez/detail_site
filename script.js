@@ -32,7 +32,8 @@
       ceramic: 10000,
       film: 20000,
       tint: 5000,
-      "headlight-film": 4000
+      "headlight-film": 4000,
+      windshield: 15000
     },
 
     // Как отправлять заявку:
@@ -99,6 +100,7 @@
     tint: "Тонировка",
     optics: "Затемнение оптики",
     "headlight-film": "Бронирование фар",
+    windshield: "Бронирование лобового стекла",
     other: "Другое / не знаю"
   };
 
