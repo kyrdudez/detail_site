@@ -35,18 +35,6 @@
       windshield: 15000
     },
 
-    // Как отправлять заявку:
-    //  "telegram-link" — ЗАГЛУШКА без сервера. Текст заявки копируется в буфер
-    //                    обмена и открывается чат в Telegram с уже вписанным
-    //                    текстом; клиенту остаётся нажать «Отправить».
-    //  "endpoint"      — когда появится сервер. Форма отправляет JSON
-    //                    { name, phone, car, service, comment } методом POST
-    //                    на адрес endpoint, а сервер пересылает его боту (см. README).
-    form: {
-      mode: "telegram-link",
-      endpoint: "" // например: "https://ваш-домен.ru/api/lead"
-    },
-
     // Один объект на проект или подборку. Индексы в services определяют, какие фото видны в услуге.
     portfolio: [
       {
@@ -364,120 +352,16 @@
   /* ======================================================================
      6. Форма заявки
      ====================================================================== */
-  const form = $("#order-form");
-  const statusEl = $("#form-status");
-
-  // Показывает сообщение под формой; type — "ok" или "err".
-  function setStatus(text, type) {
-    statusEl.textContent = text;
-    statusEl.className = "form__status form__full" + (type ? " " + type : "");
-  }
-
-  // Проверяет обязательные поля. Возвращает данные формы или null при ошибке.
-  function validate() {
-    const data = Object.fromEntries(new FormData(form));
-    let ok = true;
-
-    // Отмечаем пустые обязательные поля.
-    ["name", "phone", "car", "service"].forEach((field) => {
-      const empty = !String(data[field] || "").trim();
-      form.elements[field].closest(".field").classList.toggle("is-invalid", empty);
-      if (empty) ok = false;
-    });
-
-    // В телефоне должно быть не меньше 10 цифр (скобки, пробелы и дефисы не считаются).
-    const digits = String(data.phone || "").replace(/\D/g, "");
-    if (data.phone && digits.length < 10) {
-      form.elements.phone.closest(".field").classList.add("is-invalid");
-      setStatus("Проверьте номер телефона.", "err");
-      return null;
-    }
-
-    if (!ok) {
-      setStatus("Заполните, пожалуйста, обязательные поля.", "err");
-      return null;
-    }
-    return data;
-  }
-
-  // Собирает текст заявки для сообщения в Telegram.
-  function buildMessage(data) {
-    return [
-      "Заявка с сайта " + SITE.name,
-      "Имя: " + data.name.trim(),
-      "Телефон: " + data.phone.trim(),
-      "Автомобиль: " + data.car.trim(),
-      "Услуга: " + SERVICE_NAMES[data.service],
-      data.comment && data.comment.trim() ? "Комментарий: " + data.comment.trim() : ""
-    ].filter(Boolean).join("\n");
-  }
-
-  // ЗАГЛУШКА (без сервера): копируем текст и открываем чат Telegram.
-  // Параметр ?text= вписывает текст в поле сообщения (в новых версиях Telegram);
-  // если он не сработает, текст уже лежит в буфере обмена — его можно вставить.
-  async function sendViaTelegramLink(text) {
-    try { await navigator.clipboard.writeText(text); } catch (e) { /* буфер недоступен — не страшно */ }
-    const url = SITE.telegramUrl + "?text=" + encodeURIComponent(text);
-    window.location.assign(url);
-    setStatus("Открываем Telegram. Текст заявки скопирован — если поле пустое, вставьте его и отправьте.", "ok");
-  }
-
-  // РАБОЧИЙ ВАРИАНТ (когда будет сервер): отправка JSON на свой адрес.
-  async function sendViaEndpoint(data) {
-    const response = await fetch(SITE.form.endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...data, serviceName: SERVICE_NAMES[data.service], text: buildMessage(data) })
-    });
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    setStatus("Спасибо! Заявка отправлена, мы скоро свяжемся с вами.", "ok");
-    form.reset();
-  }
-
-  // Прокручивает к форме и, если передан ключ услуги, выбирает её в списке.
-  function openOrder(serviceKey) {
-    closeMenus();
-    if (serviceKey) form.elements.service.value = serviceKey;
-    $("#order").scrollIntoView({ behavior: "smooth" });
-    // Ставим курсор в первое поле, не дёргая прокрутку повторно.
-    setTimeout(() => form.elements.name.focus({ preventScroll: true }), 500);
-  }
-
-  function initForm() {
-    // Все кнопки «Оставить заявку» / «Записаться» с атрибутом data-order.
-    // Значение атрибута (если есть) — ключ услуги для автозаполнения.
-    $$("[data-order]").forEach((btn) => {
-      btn.addEventListener("click", () => openOrder(btn.dataset.order));
-    });
-
-    // Убираем красную рамку, как только пользователь начал исправлять поле.
-    form.addEventListener("input", (e) => {
-      const field = e.target.closest(".field");
-      if (field) field.classList.remove("is-invalid");
-    });
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault(); // не перезагружаем страницу
-      const data = validate();
-      if (!data) return;
-
-      const button = form.querySelector('button[type="submit"]');
-      button.disabled = true;
-      try {
-        if (SITE.form.mode === "endpoint" && SITE.form.endpoint) {
-          await sendViaEndpoint(data);
-        } else {
-          await sendViaTelegramLink(buildMessage(data));
-        }
-      } catch (err) {
-        console.error(err);
-        setStatus("Не удалось отправить заявку. Позвоните по номеру +7 (960) 034-88-86.", "err");
-      } finally {
-        button.disabled = false;
-      }
+  function initContactButtons() {
+    $("[data-order]").forEach((button) => {
+      button.addEventListener("click", () => {
+        closeMenus();
+        const title = $("#order-title");
+        title.focus({ preventScroll: true });
+        title.scrollIntoView({ block: "center" });
+      });
     });
   }
-
 
   /* ======================================================================
      7. Запуск
@@ -485,7 +369,7 @@
   applySettings();
   initMenu();
   initPortfolio();
-  initForm();
+  initContactButtons();
   showPage();                                   // показываем страницу по текущему адресу
   window.addEventListener("hashchange", showPage); // и при каждой смене адреса
 })();
