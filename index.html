@@ -24,7 +24,7 @@
   <meta name="description" content="Детейлинг DeMaks в Казани. Полировка, оклейка полиуретановой плёнкой, керамика, шумоизоляция, тонировка и работы с автомобильной оптикой.">
   <!-- Тёмный цвет панели браузера на телефонах -->
   <meta name="theme-color" content="#0b0b0c">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 
@@ -79,93 +79,40 @@
     <!-- ================= СТРАНИЦА: ГЛАВНАЯ (#/) ================= -->
     <section class="page" data-page="/" data-title="Детейлинг в Казани">
 
-      <!-- Первый экран -->
-      <div class="hero">
-        <div class="container hero__inner">
-          <span class="eyebrow">Детейлинг-студия · <span data-city>Казань</span></span>
-          <h1>Защита и преображение автомобиля без компромиссов</h1>
-          <p class="hero__lead">Полируем и защищаем кузов, тонируем стёкла, снижаем шум в салоне и работаем с автомобильной оптикой.</p>
-          <div class="hero__actions">
-            <button class="btn" type="button" data-order>Рассчитать стоимость</button>
-            <a class="btn btn--ghost" href="#/raboty">Смотреть работы</a>
-          </div>
-          <div class="hero__stats">
-            <div><b>12+ лет</b><span>опыта мастеров</span></div>
-            <div><b>400+</b><span>автомобилей</span></div>
-            <div><b>1 год</b><span>гарантия на оклейку плёнкой</span></div>
-          </div>
+      <div class="container home-intro">
+        <div>
+          <span class="eyebrow">Защита кузова · Казань</span>
+          <h1>Плёнка, которая бережёт кузов</h1>
+          <p>Оклеиваем полиуретановой плёнкой зоны риска или весь автомобиль. Защищаем лак от сколов и царапин.</p>
+          <button type="button" class="btn" id="compare-film">Подобрать пакет защиты ↓</button>
         </div>
+        <img src="img/portfolio/tenet-front.webp" alt="TENET после оклейки зон риска в студии DeMaks" fetchpriority="high">
       </div>
+      <div class="container home-facts"><span><b>12+ лет</b> опыта</span><span><b>400+</b> автомобилей</span><span><b>1 год</b> гарантии на оклейку</span></div>
 
-      <!-- Карточки услуг -->
-      <div class="section section--alt">
+      <section class="section home-packages">
         <div class="container">
-          <div class="section__head">
-            <span class="eyebrow">Услуги</span>
-            <h2>Чем мы занимаемся</h2>
-            <p class="muted">Каждую машину осматриваем перед работой и подбираем материалы под задачу и бюджет.</p>
-          </div>
-          <div class="cards">
-            <a class="card" href="#/uslugi/plenka">
-              <h3>Оклейка полиуретановой плёнкой</h3>
-              <p>Защищаем кузов от сколов и потёртостей. Оклеиваем весь автомобиль или отдельные зоны.</p>
-              <div class="card__foot"><span class="price" data-price="film">По запросу</span><span class="arrow" aria-hidden="true">→</span></div>
-            </a>
-            <a class="card" href="#/uslugi/polirovka">
-              <h3>Полировка</h3>
-              <p>Убираем мелкие царапины и возвращаем кузову глубину цвета и блеск.</p>
-              <div class="card__foot"><span class="price" data-price="polish">По запросу</span><span class="arrow" aria-hidden="true">→</span></div>
-            </a>
-            <a class="card" href="#/uslugi/keramika">
-              <h3>Керамика</h3>
-              <p>Наносим покрытие, которое усиливает блеск кузова и облегчает уход за ним.</p>
-              <div class="card__foot"><span class="price" data-price="ceramic">По запросу</span><span class="arrow" aria-hidden="true">→</span></div>
-            </a>
-            <a class="card" href="#/uslugi/shumoizolyatsiya">
-              <h3>Шумоизоляция</h3>
-              <p>Снижаем дорожный шум и вибрации в салоне. Подбираем зоны обработки под ваш автомобиль.</p>
-              <div class="card__foot"><span class="price" data-price="soundproofing">По запросу</span><span class="arrow" aria-hidden="true">→</span></div>
-            </a>
-            <a class="card" href="#/uslugi/bi-led">
-              <h3>Замена линз в фарах</h3>
-              <p>Устанавливаем LED- и Bi-LED-модули и настраиваем фары для яркого, ровного света.</p>
-              <div class="card__foot"><span class="price" data-price="biled">По запросу</span><span class="arrow" aria-hidden="true">→</span></div>
-            </a>
-            <a class="card" href="#/uslugi/tonirovka">
-              <h3>Тонировка</h3>
-              <p>Тонируем стёкла задней полусферы и подбираем атермальные плёнки.</p>
-              <div class="card__foot"><span class="price" data-price="tint">По запросу</span><span class="arrow" aria-hidden="true">→</span></div>
-            </a>
-            <a class="card" href="#/uslugi/zatemnenie-optiki">
-              <h3>Затемнение оптики</h3>
-              <p>Меняем внешний вид фар, затемняя декоративные элементы внутри корпуса.</p>
-              <div class="card__foot"><span class="price" data-price="optics">По запросу</span><span class="arrow" aria-hidden="true">→</span></div>
-            </a>
-            <a class="card" href="#/uslugi/bronirovanie-far">
-              <h3>Бронирование фар</h3>
-              <p>Оклеиваем фары прозрачной полиуретановой плёнкой для защиты от песка, сколов и потёртостей.</p>
-              <div class="card__foot"><span class="price" data-price="headlight-film">По запросу</span><span class="arrow" aria-hidden="true">→</span></div>
-            </a>
-          </div>
+          <h2 tabindex="-1" id="home-packages">Три пакета защиты</h2>
+          <table class="home-comparison">
+            <thead><tr><th>Пакет</th><th>Зоны оклейки</th><th>Стоимость</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Базовый</th><td>Капот, фары, зона над лобовым стеклом, под ручками и в зоне погрузки багажника</td><td>20 000 ₽</td></tr>
+              <tr><th scope="row">Расширенный</th><td>Базовый пакет плюс стойки лобового стекла и внутренние пороги</td><td>25 000 ₽</td></tr>
+              <tr><th scope="row">Максимальный</th><td>Расширенный пакет плюс передние крылья</td><td>35 000 ₽</td></tr>
+            </tbody>
+          </table>
+          <div class="home-whole"><div><h3>Весь кузов</h3><span>Полная оклейка полиуретановой плёнкой от 150 000 ₽</span></div>
+          <button class="btn" type="button" data-order="film">Обсудить оклейку</button></div>
         </div>
-      </div>
-
-      <!-- Преимущества -->
-      <div class="section">
-        <div class="container">
-          <div class="section__head">
-            <span class="eyebrow">Почему мы</span>
-            <h2>Работаем так, как сделали бы для себя</h2>
-          </div>
-          <div class="features">
-            <div class="feature"><h3>Чистый бокс</h3><p>Отдельное помещение с освещением и контролем пыли.</p></div>
-            <div class="feature"><h3>Без снятия лака</h3><p>Режем плёнку на плоттере по лекалам, а не ножом по кузову.</p></div>
-            <div class="feature"><h3>Проверенные материалы</h3><p>Работаем с плёнками и составами, в которых уверены.</p></div>
-            <div class="feature"><h3>Гарантия</h3><p>Даём год гарантии на оклейку полиуретановой плёнкой.</p></div>
-          </div>
+      </section>
+      <section class="container home-care"><h2>Дополнительный уход</h2>
+        <div class="home-care__links">
+          <a href="#/uslugi/keramika">Керамика <span data-price="ceramic">от 10 000 ₽</span></a>
+          <a href="#/uslugi/tonirovka">Тонировка <span data-price="tint">от 5 000 ₽</span></a>
+          <a href="#/uslugi/bronirovanie-far">Бронирование фар <span data-price="headlight-film">от 4 000 ₽</span></a>
         </div>
-      </div>
-
+        <a href="#/uslugi/plenka">Подробнее об оклейке плёнкой →</a>
+      </section>
       <!-- Последние работы (первые плитки из портфолио всех услуг) -->
       <div class="section section--alt">
         <div class="container">
@@ -177,6 +124,7 @@
           <div class="gallery__more"><a class="btn btn--ghost" href="#/raboty">Все работы</a></div>
         </div>
       </div>
+      <div class="container home-visit"><div><h2>Приезжайте в DeMaks</h2><p>Казань, ул. Голубятникова, 24а</p></div><a class="btn btn--ghost" href="#/kontakty">Контакты студии</a></div>
     </section>
 
 
@@ -764,6 +712,6 @@
   </footer>
 
   <!-- Скрипт подключён в конце, чтобы вся разметка уже была загружена -->
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

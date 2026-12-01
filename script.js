@@ -31,7 +31,8 @@
     prices: {
       ceramic: 10000,
       film: 20000,
-      tint: 5000
+      tint: 5000,
+      "headlight-film": 4000
     },
 
     // Как отправлять заявку:
@@ -189,6 +190,12 @@
      ====================================================================== */
   const servicesMenu = $("#services-menu");
   const servicesToggle = $("#services-toggle");
+  $("#compare-film").addEventListener("click", () => {
+    const heading = $("#home-packages");
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start" });
+  });
+
   const burger = $("#burger");
 
   // Закрывает выпадающий список и мобильное меню.
