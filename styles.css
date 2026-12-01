@@ -506,7 +506,15 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
   :root { --header-h: 68px; }
   .header.is-compact { --header-h: 52px; }
   .nav { display: none; position: absolute; transform: none; }
-  body.menu-open .nav { display: flex; }
+  html:has(body.menu-open) { overflow: hidden; overscroll-behavior: none; }
+  body.menu-open .header { position: fixed; inset: 0 0 auto; }
+  body.menu-open::before { content: ""; display: block; height: var(--header-h); }
+  body.menu-open:has(.header.is-compact)::before { height: 52px; }
+  body.menu-open .nav {
+    display: flex; overflow-y: auto; overscroll-behavior-y: contain;
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+  }
+  body.menu-open .nav > * { flex-shrink: 0; }
   .page[data-page="/"] .studio-map > .btn { display: none; }
   .photo-viewer[open] {
     position: fixed; inset: 0; margin: auto; width: 100%; max-width: 100%;
