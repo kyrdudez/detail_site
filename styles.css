@@ -450,10 +450,15 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
 .home-facts b { font-size: 1.4em; }
 .home-packages { background: #f1f1ef; color: #141414; }
 #home-packages { scroll-margin-top: calc(var(--header-h) + 18px); }
-.home-comparison { width: 100%; border-collapse: collapse; text-align: left; }
-.home-comparison th, .home-comparison td { padding: 18px 10px; border-bottom: 1px solid #bbb; }
-.home-comparison th:last-child, .home-comparison td:last-child { text-align: right; white-space: nowrap; }
-.home-comparison td:last-child { font-weight: 700; }
+.film-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.film-plan { display: flex; flex-direction: column; padding: clamp(18px, 2.4vw, 32px); background: #fff; border: 1px solid #ccc; border-radius: var(--radius); }
+.film-plan__price { font-size: clamp(1.9rem, 3.2vw, 3rem); line-height: 1.2; }
+.film-plan ul { list-style: none; padding: 16px 0 0; margin: 18px 0 24px; border-top: 1px solid #ccc; }
+.film-plan li { display: flex; gap: .6em; margin-bottom: .35em; }
+.film-plan li::before { content: "✓"; color: #555; }
+.film-plan .btn { margin-top: auto; background: #fff; color: #141414; border-color: #555; }
+.film-plan .btn:is(:hover, :focus-visible) { background: #171717; color: #fff; }
+@media (max-width: 760px) { .film-plans { grid-template-columns: 1fr; } }
 .home-whole { background: var(--bg); color: var(--text); padding: 24px; margin-top: 28px; border-radius: var(--radius); }
 .home-whole h3, .home-visit p { margin: 0; }
 .home-care, .home-visit { padding-block: 48px; }
@@ -468,6 +473,4 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
   .home-facts b { display: block; }
   .home-whole, .home-visit { align-items: flex-start; flex-direction: column; }
   .home-care__links { gap: 0; }
-  .home-comparison { font-size: .88rem; }
-  .home-comparison th, .home-comparison td { padding: 12px 3px; overflow-wrap: anywhere; }
 }

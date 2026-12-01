@@ -24,7 +24,7 @@
   <meta name="description" content="Детейлинг DeMaks в Казани. Полировка, оклейка полиуретановой плёнкой, керамика, шумоизоляция, тонировка и работы с автомобильной оптикой.">
   <!-- Тёмный цвет панели браузера на телефонах -->
   <meta name="theme-color" content="#0b0b0c">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -93,14 +93,26 @@
       <section class="section home-packages">
         <div class="container">
           <h2 tabindex="-1" id="home-packages">Три пакета защиты</h2>
-          <table class="home-comparison">
-            <thead><tr><th>Пакет</th><th>Зоны оклейки</th><th>Стоимость</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Базовый</th><td>Капот, фары, зона над лобовым стеклом, под ручками и в зоне погрузки багажника</td><td>20 000 ₽</td></tr>
-              <tr><th scope="row">Расширенный</th><td>Базовый пакет плюс стойки лобового стекла и внутренние пороги</td><td>25 000 ₽</td></tr>
-              <tr><th scope="row">Максимальный</th><td>Расширенный пакет плюс передние крылья</td><td>35 000 ₽</td></tr>
-            </tbody>
-          </table>
+          <div class="film-plans">
+            <article class="film-plan">
+              <h3>Базовый</h3>
+              <strong class="film-plan__price">20 000 ₽</strong>
+              <ul><li>Капот целиком</li><li>Фары</li><li>Зона над лобовым стеклом</li><li>Зона погрузки багажника</li><li>Зоны под ручками</li></ul>
+              <button type="button" class="btn" data-order="film" aria-label="Обсудить пакет «Базовый»">Обсудить пакет</button>
+            </article>
+            <article class="film-plan">
+              <h3>Расширенный</h3>
+              <strong class="film-plan__price">25 000 ₽</strong>
+              <ul><li>Всё из базового пакета</li><li>Стойки лобового стекла</li><li>Внутренние пороги</li></ul>
+              <button type="button" class="btn" data-order="film" aria-label="Обсудить пакет «Расширенный»">Обсудить пакет</button>
+            </article>
+            <article class="film-plan">
+              <h3>Максимальный</h3>
+              <strong class="film-plan__price">35 000 ₽</strong>
+              <ul><li>Всё из расширенного пакета</li><li>Передние крылья</li></ul>
+              <button type="button" class="btn" data-order="film" aria-label="Обсудить пакет «Максимальный»">Обсудить пакет</button>
+            </article>
+          </div>
           <div class="home-whole"><div><h3>Весь кузов</h3><span>Полная оклейка полиуретановой плёнкой от 150 000 ₽</span></div>
           <button class="btn" type="button" data-order="film">Обсудить оклейку</button></div>
         </div>
