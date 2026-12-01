@@ -444,7 +444,7 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
 .home-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 72px); padding-block: 36px; }
 .home-intro h1 { max-width: 13ch; }
 .home-intro p { max-width: 43ch; color: var(--muted); }
-.home-intro img { width: 100%; height: clamp(300px, 35vw, 470px); object-fit: cover; object-position: center 64%; filter: grayscale(1); border-radius: var(--radius); }
+.home-intro img { width: 100%; height: auto; border-radius: var(--radius); }
 .home-facts, .home-whole, .home-visit { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .home-facts { padding-block: 24px; border-top: 1px solid var(--line); }
 .home-facts b { font-size: 1.4em; }
@@ -467,7 +467,6 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
 .home-care__links span { display: block; color: var(--muted); font-weight: 400; }
 @media (max-width: 640px) {
   .home-intro, .home-care__links { grid-template-columns: 1fr; }
-  .home-intro img { height: 245px; }
   .home-facts { align-items: flex-start; gap: 12px; font-size: .82rem; }
   .home-facts span { flex: 1; }
   .home-facts b { display: block; }
