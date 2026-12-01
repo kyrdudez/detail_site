@@ -528,3 +528,7 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
   .home-intro .btn { padding: 8px 18px; }
   .home-intro img { height: min(32svh,260px); object-fit: contain; }
 }
+
+@media (max-width: 860px) {
+  #order-title { scroll-margin-top: calc(var(--header-h) + 8px); }
+}

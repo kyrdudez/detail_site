@@ -367,7 +367,7 @@
       button.addEventListener("click", () => {
         closeMenus();
         heading.focus({ preventScroll: true });
-        heading.scrollIntoView({ block: "center" });
+        heading.scrollIntoView({ block: mobileLayout.matches ? "start" : "center" });
       });
     });
   }
