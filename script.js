@@ -38,6 +38,17 @@
     // Один объект на проект или подборку. Индексы в services определяют, какие фото видны в услуге.
     portfolio: [
       {
+        title: "BMW",
+        photos: [
+          { src: "img/portfolio/bmw-hood.webp", caption: "Капот BMW после полировки и нанесения керамики" },
+          { src: "img/portfolio/bmw-side.webp", caption: "BMW в студии, вид сбоку" }
+        ],
+        services: {
+          polish: { text: "Полировка кузова", photos: [0, 1] },
+          ceramic: { text: "Керамическое покрытие кузова", photos: [0, 1] }
+        }
+      },
+      {
         title: "TENET",
         photos: [
           { src: "img/portfolio/tenet-front.webp", caption: "Общий вид автомобиля" },
