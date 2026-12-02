@@ -38,6 +38,15 @@
     // Один объект на проект или подборку. Индексы в services определяют, какие фото видны в услуге.
     portfolio: [
       {
+        title: "VOLGA",
+        photos: [
+          { src: "img/portfolio/volga-front.webp", caption: "Белая VOLGA в студии, вид спереди" },
+          { src: "img/portfolio/volga-film-process.webp", caption: "Нанесение защитной плёнки на капот VOLGA" },
+          { src: "img/portfolio/volga-hood.webp", caption: "Капот VOLGA после оклейки" }
+        ],
+        services: { film: { text: "Бронирование капота полиуретановой плёнкой", photos: [0, 1, 2] } }
+      },
+      {
         title: "Белый Mercedes-Benz",
         photos: [
           { src: "img/portfolio/mercedes-front.webp", caption: "Белый Mercedes-Benz, вид спереди" },
