@@ -38,6 +38,21 @@
     // Один объект на проект или подборку. Индексы в services определяют, какие фото видны в услуге.
     portfolio: [
       {
+        title: "Тонировка боковых стёкол",
+        photos: [
+          { src: "img/portfolio/tint-side.webp", caption: "Боковые стёкла автомобиля после тонировки" },
+          { src: "img/portfolio/tint-mirror.webp", caption: "Вид на стёкла со стороны зеркала" }
+        ],
+        services: { tint: { text: "Вид сбоку и со стороны зеркала", photos: [0, 1] } }
+      },
+      {
+        title: "Toyota Camry",
+        photos: [
+          { src: "img/portfolio/camry-rear.webp", caption: "Чёрная Toyota Camry с тонированным задним стеклом" }
+        ],
+        services: { tint: { text: "Тонировка заднего стекла", photos: [0] } }
+      },
+      {
         title: "BMW",
         photos: [
           { src: "img/portfolio/bmw-hood.webp", caption: "Капот BMW после полировки и нанесения керамики" },
