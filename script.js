@@ -38,6 +38,45 @@
     // Один объект на проект или подборку. Индексы в services определяют, какие фото видны в услуге.
     portfolio: [
       {
+        title: "Белый Mercedes-Benz",
+        photos: [
+          { src: "img/portfolio/mercedes-front.webp", caption: "Белый Mercedes-Benz, вид спереди" },
+          { src: "img/portfolio/mercedes-side.webp", caption: "Mercedes-Benz, вид в три четверти" }
+        ],
+        services: {
+          polish: { text: "Полировка кузова", photos: [0, 1] },
+          ceramic: { text: "Керамическое покрытие кузова", photos: [0, 1] }
+        }
+      },
+      {
+        title: "Красный Chery",
+        photos: [
+          { src: "img/portfolio/chery-film.webp", caption: "Красный Chery после оклейки плёнкой" }
+        ],
+        services: {
+          film: { text: "Оклейка полиуретановой плёнкой", photos: [0] }
+        }
+      },
+      {
+        title: "Белый BMW",
+        photos: [
+          { src: "img/portfolio/bmw-film-front.webp", caption: "Белый BMW после оклейки плёнкой" }
+        ],
+        services: {
+          film: { text: "Оклейка полиуретановой плёнкой", photos: [0] }
+        }
+      },
+      {
+        title: "Серый Volkswagen",
+        photos: [
+          { src: "img/portfolio/vw-film-front.webp", caption: "Volkswagen, вид спереди" },
+          { src: "img/portfolio/vw-film-side.webp", caption: "Volkswagen, вид в три четверти" }
+        ],
+        services: {
+          film: { text: "Оклейка полиуретановой плёнкой", photos: [0, 1] }
+        }
+      },
+      {
         title: "Тонировка боковых стёкол",
         photos: [
           { src: "img/portfolio/tint-side.webp", caption: "Боковые стёкла автомобиля после тонировки" },
@@ -93,10 +132,13 @@
           { src: "img/portfolio/biled/lens-installation.webp", caption: "Световой модуль в разобранной фаре" },
           { src: "img/portfolio/biled/headlight-comparison.webp", caption: "Два кадра фары крупным планом" },
           { src: "img/portfolio/biled/headlight-film-process.webp", caption: "Нанесение защитной плёнки на фару" },
-          { src: "img/portfolio/biled/beam-adjustment.webp", caption: "Проверка светового пучка в боксе" }
+          { src: "img/portfolio/biled/beam-adjustment.webp", caption: "Проверка светового пучка в боксе" },
+          { src: "img/portfolio/biled/lens-workbench.webp", caption: "Фара с линзой на рабочем столе" },
+          { src: "img/portfolio/biled/lens-before-after.webp", caption: "Сравнение фары до и после замены линзы" },
+          { src: "img/portfolio/biled/lens-cutoff.webp", caption: "Светотеневая граница на стене" }
         ],
         services: {
-          biled: { text: "Замена линз и настройка света", photos: [0, 1, 2, 5] },
+          biled: { text: "Замена линз и настройка света", photos: [0, 1, 2, 5, 6, 7, 8] },
           "headlight-film": { text: "Бронирование фар", photos: [3, 4] }
         }
       }
