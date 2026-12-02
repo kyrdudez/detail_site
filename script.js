@@ -289,7 +289,8 @@
     const photo = currentWork.photos[photoIndex];
     photoImage.src = photo.src;
     photoImage.alt = currentWork.title + " — " + photo.caption;
-    photoCaption.textContent = count > 1 ? (photoIndex + 1) + " из " + count + " · " + photo.caption : photo.caption;
+    photoCaption.hidden = count < 2;
+    photoCaption.textContent = count > 1 ? (photoIndex + 1) + " из " + count : "";
   }
 
   function renderGallery(container, key) {
