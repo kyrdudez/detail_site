@@ -303,39 +303,35 @@ p  { margin: 0 0 1em; }
 .tile--case:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
 .photo-viewer {
-  width: min(960px, calc(100% - 24px)); max-height: calc(100dvh - 24px);
-  padding: clamp(12px, 3vw, 24px); color: var(--text); background: var(--bg);
-  border: 1px solid var(--line); border-radius: var(--radius); overscroll-behavior: contain;
+  position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
+  width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none;
+  background: #080808; color: white; overflow: hidden; overscroll-behavior: contain;
 }
-.photo-viewer::backdrop { background: rgba(0,0,0,.86); }
-body:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-viewer::backdrop { background: #080808; }
+html:has(.photo-viewer[open]), body:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-viewer__stage, .photo-viewer__image { width: 100%; height: 100%; }
+.photo-viewer__image { object-fit: contain; touch-action: pan-y pinch-zoom; }
+.photo-viewer__header, .photo-viewer__caption { position: absolute; z-index: 1; pointer-events: none; }
 .photo-viewer__header {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  inset: max(8px,env(safe-area-inset-top)) auto auto max(8px,env(safe-area-inset-left));
+  display: flex; align-items: center; gap: 6px;
 }
-.photo-viewer__header h2 { margin: 0; font-size: 1.25rem; }
-.photo-viewer__stage { position: relative; margin: 12px 0; }
-.photo-viewer__image {
-  display: block; width: 100%; height: clamp(120px, calc(100dvh - 230px), 820px);
-  object-fit: contain; touch-action: pan-y pinch-zoom;
+.photo-viewer__header h2, .photo-viewer__caption {
+  margin: 0; padding: 4px 10px; border-radius: 8px; background: rgb(0 0 0 / 55%); font-size: .9rem;
 }
-.photo-viewer__caption { margin: 0; text-align: center; }
-.photo-viewer__controls {
-  position: absolute; inset: 0 8px; display: flex; align-items: center;
-  justify-content: space-between; pointer-events: none;
-}
+.photo-viewer__caption { bottom: max(12px,env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: max-content; max-width: 90%; text-align: center; }
+.photo-viewer__controls { position: absolute; inset: 0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
 .photo-viewer__controls[hidden] { display: none; }
-.photo-viewer__arrow {
-  display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
-  border: 1px solid rgba(255,255,255,.65); border-radius: 50%;
-  background: rgba(0,0,0,.72); color: #fff; cursor: pointer; pointer-events: auto;
+.photo-viewer__arrow, .photo-viewer__back {
+  width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+  background: radial-gradient(circle, rgb(0 0 0 / 38%) 0 13px, transparent 14px);
+  border: 0; border-radius: 50%; cursor: pointer; pointer-events: auto; color: rgb(255 255 255 / 78%);
 }
-.photo-viewer__arrow:hover { background: #000; }
-.photo-viewer__arrow:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.photo-viewer__arrow::before {
-  content: ""; width: 10px; height: 16px; background: currentColor;
-  clip-path: polygon(0 0, 28% 0, 100% 50%, 28% 100%, 0 100%, 72% 50%);
-}
-.photo-viewer__arrow[data-photo-prev]::before { transform: rotate(180deg); }
+.photo-viewer button:is(:hover,:focus-visible) { color: white; }
+.photo-viewer button:focus-visible { outline: 2px solid white; }
+.photo-viewer__arrow::before { content: ""; width: 8px; height: 8px; border-top: 1.5px solid; border-right: 1.5px solid; }
+.photo-viewer__arrow[data-photo-prev]::before { transform: translateX(1px) rotate(-135deg); }
+.photo-viewer__arrow[data-photo-next]::before { transform: translateX(-1px) rotate(45deg); }
 
 
 /* ---------- 9. Форма заявки ---------- */
@@ -516,14 +512,6 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
   }
   body.menu-open .nav > * { flex-shrink: 0; }
   .page[data-page="/"] .studio-map > .btn { display: none; }
-  .photo-viewer[open] {
-    position: fixed; inset: 0; margin: auto; width: 100%; max-width: 100%;
-    height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0;
-    display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: 8px;
-    padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));
-  }
-  .photo-viewer__stage { min-width: 0; min-height: 0; margin: 0; }
-  .photo-viewer__image { height: 100%; width: 100%; object-fit: contain; }
   .mobile-review { display: block; margin-bottom: 8px; }
   .mobile-review a { display: inline-block; padding-block: 4px; font-size: .9rem; }
   .home-reviews { display: none; }
