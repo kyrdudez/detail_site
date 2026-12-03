@@ -229,6 +229,7 @@
   }
 
   // Показывает страницу, соответствующую текущему адресу.
+  const homeTitle = document.title;
   const mobileLayout = window.matchMedia("(max-width: 860px)");
   function resetMobilePosition() {
     window.scrollTo({ left: 0, top: 0, behavior: "instant" });
@@ -242,7 +243,7 @@
     pages.forEach((p) => p.classList.toggle("is-active", p === target));
 
     // Заголовок вкладки: «Керамическое покрытие — НАЗВАНИЕ».
-    document.title = target.dataset.title + " — " + SITE.name;
+    document.title = target.dataset.page === "/" ? homeTitle : target.dataset.title + " — " + SITE.name;
 
     // Подсветка активного пункта меню.
     $$("[data-route]").forEach((a) => a.classList.toggle("is-active", a.dataset.route === route));
