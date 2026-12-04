@@ -1,31 +1,14 @@
 <!DOCTYPE html>
-<!--
-  index.html — структура всего сайта.
-
-  Сайт одностраничный по устройству, но многостраничный для посетителя:
-  все «страницы» (главная, страницы услуг, наши работы, контакты) лежат здесь
-  в виде блоков <section class="page" data-page="...">, а script.js
-  показывает нужный блок в зависимости от адреса после # (например, #/uslugi/keramika).
-
-  Что подставляет script.js (менять это в HTML не нужно):
-    data-brand      — название компании
-    data-city       — город
-    data-price="…"  — цена «от …» для услуги
-    data-tg-link    — ссылка на Telegram (href)
-    data-tg-handle  — @имя в Telegram (текст)
-    data-gallery="…" — плитки портфолио (фото или заглушки)
--->
 <html lang="ru">
 <head>
-  <!-- Проверка ручной публикации DeMaks: 2026-12-04 -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Заголовок вкладки; script.js меняет его при переходе между страницами -->
   <title>Детейлинг в Казани — оклейка авто плёнкой, полировка и керамика | DeMaks Garage</title>
   <meta name="description" content="Детейлинг DeMaks в Казани. Полировка, оклейка полиуретановой плёнкой, керамика, шумоизоляция, тонировка и работы с автомобильной оптикой.">
   <!-- Тёмный цвет панели браузера на телефонах -->
   <meta name="theme-color" content="#0b0b0c">
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="./styles.css?v=21">
+  <link rel="canonical" href="https://demaksgarage.ru/">
 </head>
 <body>
 
@@ -34,8 +17,8 @@
     <div class="container header__inner">
 
       <!-- Логотип студии -->
-      <a href="#/" class="header__logo">
-        <img src="img/demaks-ink.webp" width="120" height="111" alt="DeMaks — детейлинг в Казани">
+      <a href="./" class="header__logo">
+        <img src="./img/demaks-ink.webp" width="120" height="111" alt="DeMaks — детейлинг в Казани">
       </a>
 
       <!-- Главное меню. data-route у ссылок нужен, чтобы подсветить активный пункт -->
@@ -48,20 +31,20 @@
             <svg class="nav__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="dropdown">
-            <a href="#/uslugi/plenka" data-route="/uslugi/plenka">Оклейка полиуретановой плёнкой</a>
-            <a href="#/uslugi/polirovka" data-route="/uslugi/polirovka">Полировка</a>
-            <a href="#/uslugi/keramika" data-route="/uslugi/keramika">Керамика</a>
-            <a href="#/uslugi/shumoizolyatsiya" data-route="/uslugi/shumoizolyatsiya">Шумоизоляция</a>
-            <a href="#/uslugi/bi-led" data-route="/uslugi/bi-led">Замена линз в фарах</a>
-            <a href="#/uslugi/tonirovka" data-route="/uslugi/tonirovka">Тонировка</a>
-            <a href="#/uslugi/zatemnenie-optiki" data-route="/uslugi/zatemnenie-optiki">Затемнение оптики</a>
-            <a href="#/uslugi/bronirovanie-far" data-route="/uslugi/bronirovanie-far">Бронирование фар</a>
-            <a href="#/uslugi/bronirovanie-lobovogo-stekla" data-route="/uslugi/bronirovanie-lobovogo-stekla">Бронирование лобового стекла</a>
+            <a href="./uslugi/plenka/" data-route="/uslugi/plenka">Оклейка полиуретановой плёнкой</a>
+            <a href="./uslugi/polirovka/" data-route="/uslugi/polirovka">Полировка</a>
+            <a href="./uslugi/keramika/" data-route="/uslugi/keramika">Керамика</a>
+            <a href="./uslugi/shumoizolyatsiya/" data-route="/uslugi/shumoizolyatsiya">Шумоизоляция</a>
+            <a href="./uslugi/bi-led/" data-route="/uslugi/bi-led">Замена линз в фарах</a>
+            <a href="./uslugi/tonirovka/" data-route="/uslugi/tonirovka">Тонировка</a>
+            <a href="./uslugi/zatemnenie-optiki/" data-route="/uslugi/zatemnenie-optiki">Затемнение оптики</a>
+            <a href="./uslugi/bronirovanie-far/" data-route="/uslugi/bronirovanie-far">Бронирование фар</a>
+            <a href="./uslugi/bronirovanie-lobovogo-stekla/" data-route="/uslugi/bronirovanie-lobovogo-stekla">Бронирование лобового стекла</a>
           </div>
         </div>
 
-        <a href="#/raboty" class="nav__link" data-route="/raboty">Наши работы</a>
-        <a href="#/kontakty" class="nav__link" data-route="/kontakty">Контакты</a>
+        <a href="./raboty/" class="nav__link" data-route="/raboty">Наши работы</a>
+        <a href="./kontakty/" class="nav__link" data-route="/kontakty">Контакты</a>
 
         <!-- Эта кнопка видна только в мобильном меню -->
         <button class="btn nav__mobile-cta" type="button" data-order>Связаться со студией</button>
@@ -77,9 +60,7 @@
 
 
   <main id="main">
-
-    <!-- ================= СТРАНИЦА: ГЛАВНАЯ (#/) ================= -->
-    <section class="page" data-page="/" data-title="Детейлинг в Казани">
+    <section class="page is-active" data-page="/" data-title="Детейлинг в Казани">
 
       <div class="container home-intro">
         <div>
@@ -89,7 +70,7 @@
           <div class="mobile-review"><a href="https://www.avito.ru/kazan/predlozheniya_uslug/okleyka_avto_210mikron_bronirovanie_zony_riska_1780126453"><strong>★ 5 из 5</strong> · Более 150 отзывов на Авито ↗</a></div>
           <button type="button" class="btn" id="compare-film">Подобрать пакет защиты ↓</button>
         </div>
-        <img src="img/mazda-hero.webp" width="1448" height="1086" alt="Mazda с фирменной табличкой DeMaks Garage" fetchpriority="high">
+        <img src="./img/mazda-hero.webp" width="1448" height="1086" alt="Mazda с фирменной табличкой DeMaks Garage" fetchpriority="high">
       </div>
       <div class="container home-facts"><span><b>12+ лет</b> опыта</span><span><b>800+</b> автомобилей</span><span><b>1 год</b> гарантии на оклейку</span></div>
       <div class="container home-reviews"><a href="https://www.avito.ru/kazan/predlozheniya_uslug/okleyka_avto_210mikron_bronirovanie_zony_riska_1780126453"><strong>★ 5 из 5</strong> · Более 150 отзывов на Авито ↗</a></div>
@@ -123,12 +104,12 @@
       </section>
       <section class="container home-care"><h2>Дополнительный уход</h2>
         <div class="home-care__links">
-          <a href="#/uslugi/keramika">Керамика <span data-price="ceramic">от 10 000 ₽</span></a>
-          <a href="#/uslugi/tonirovka">Тонировка <span data-price="tint">от 5 000 ₽</span></a>
-          <a href="#/uslugi/bronirovanie-far">Бронирование фар <span data-price="headlight-film">от 4 000 ₽</span></a>
-          <a href="#/uslugi/bronirovanie-lobovogo-stekla">Бронирование лобового стекла <span data-price="windshield">от 15 000 ₽</span></a>
+          <a href="./uslugi/keramika/">Керамика <span data-price="ceramic">от 10 000 ₽</span></a>
+          <a href="./uslugi/tonirovka/">Тонировка <span data-price="tint">от 5 000 ₽</span></a>
+          <a href="./uslugi/bronirovanie-far/">Бронирование фар <span data-price="headlight-film">от 4 000 ₽</span></a>
+          <a href="./uslugi/bronirovanie-lobovogo-stekla/">Бронирование лобового стекла <span data-price="windshield">от 15 000 ₽</span></a>
         </div>
-        <a href="#/uslugi/plenka">Подробнее об оклейке плёнкой →</a>
+        <a href="./uslugi/plenka/">Подробнее об оклейке плёнкой →</a>
       </section>
       <!-- Последние работы (первые плитки из портфолио всех услуг) -->
       <div class="section section--alt">
@@ -138,506 +119,15 @@
             <h2>Последние работы</h2>
           </div>
           <div class="gallery" data-gallery="all" data-limit="6"></div>
-          <div class="gallery__more"><a class="btn btn--ghost" href="#/raboty">Все работы</a></div>
+          <div class="gallery__more"><a class="btn btn--ghost" href="./raboty/">Все работы</a></div>
         </div>
       </div>
       <div class="container studio-map"><h2>Приезжайте в DeMaks</h2><p>Казань, ул. Голубятникова, 24а</p>
         <iframe title="DeMaks Garage на Яндекс Картах" loading="lazy" src="https://yandex.ru/map-widget/v1/?mode=search&amp;oid=49340264527&amp;ol=biz&amp;z=16"></iframe>
         <a class="btn btn--ghost" href="https://yandex.ru/navi/org/demaks_garage/49340264527">Открыть в Яндекс Картах</a>
-        <a class="btn btn--ghost" href="#/kontakty">Контакты студии</a>
+        <a class="btn btn--ghost" href="./kontakty/">Контакты студии</a>
       </div>
     </section>
-
-
-    <!-- ================= СТРАНИЦА: КЕРАМИКА (#/uslugi/keramika) ================= -->
-    <section class="page" data-page="/uslugi/keramika" data-title="Керамическое покрытие">
-      <div class="page-hero">
-        <div class="container">
-          <div class="breadcrumbs"><a href="#/">Главная</a> / Услуги / Керамика</div>
-          <h1>Керамическое покрытие</h1>
-          <p>Прозрачный твёрдый слой на лакокрасочном покрытии, который защищает кузов от внешней среды и сохраняет блеск на годы.</p>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container split">
-          <!-- Описание услуги -->
-          <div class="prose">
-            <h2>Что это такое</h2>
-            <p>Керамика — это состав на основе диоксида кремния. После нанесения он полимеризуется и образует на лаке тонкую прочную плёнку. Гладкая поверхность отталкивает воду и меньше задерживает грязь, а покрытие помогает защитить лак от реагентов и птичьего помёта.</p>
-            <p>Покрытие не заменяет плёнку от сколов, но отлично дополняет её и подходит тем, кто хочет сохранить блеск без оклейки.</p>
-            <h3>Что вы получаете</h3>
-            <ul>
-              <li>глубокий насыщенный цвет и зеркальный блеск;</li>
-              <li>защиту от реагентов, ультрафиолета и окисления;</li>
-              <li>меньше налипания грязи и более простой уход;</li>
-              <li>срок службы от 1 до 3 лет в зависимости от состава.</li>
-            </ul>
-          </div>
-          <!-- Цена и кнопка записи -->
-          <aside class="price-box">
-            <span class="eyebrow">Стоимость</span>
-            <span class="price" data-price="ceramic">от —</span>
-            <ul>
-              <li>Срок работы <b>1–2 дня</b></li>
-              <li>Слоёв <b>1–2</b></li>
-            </ul>
-            <button class="btn" type="button" data-order="ceramic">Записаться</button>
-          </aside>
-        </div>
-      </div>
-
-      <div class="section section--alt">
-        <div class="container">
-          <div class="section__head"><span class="eyebrow">Процесс</span><h2>Как проходит работа</h2></div>
-          <div class="steps">
-            <div class="step"><h3>Подготовка кузова</h3><p>Очищаем лакокрасочное покрытие от загрязнений, битума и металлических вкраплений.</p></div>
-            <div class="step"><h3>Полировка</h3><p>Убираем мелкие царапины и голограммы, чтобы покрытие легло на ровный лак.</p></div>
-            <div class="step"><h3>Обезжиривание</h3><p>Очищаем поверхность от остатков полировальной пасты.</p></div>
-            <div class="step"><h3>Нанесение и сушка</h3><p>Наносим состав по элементам и выдерживаем машину в тёплом боксе.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container">
-          <div class="section__head"><span class="eyebrow">Портфолио</span><h2>Примеры работ</h2></div>
-          <div class="gallery" data-gallery="ceramic"></div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= СТРАНИЦА: ОКЛЕЙКА ПОЛИУРЕТАНОВОЙ ПЛЁНКОЙ (#/uslugi/plenka) ================= -->
-    <section class="page" data-page="/uslugi/plenka" data-title="Оклейка полиуретановой плёнкой">
-      <div class="page-hero">
-        <div class="container">
-          <div class="breadcrumbs"><a href="#/">Главная</a> / Услуги / Оклейка полиуретановой плёнкой</div>
-          <h1>Оклейка полиуретановой плёнкой</h1>
-          <p>Прозрачная полиуретановая плёнка защищает кузов от сколов и царапин. Цветная помогает изменить цвет автомобиля.</p>
-          <p>Используем PPF-плёнку из 100% полиуретана. Её гидрофобный верхний слой (Top Coat) отталкивает воду, а мелкие царапины на нём затягиваются при лёгком нагреве. Плёнка не желтеет и представлена на рынке более пяти лет.</p>
-        </div>
-      </div>
-
-      <section class="section section--alt" aria-labelledby="film-packages-title">
-        <div class="container">
-          <div class="section__head">
-            <h2 id="film-packages-title">Комплексы защиты кузова</h2>
-          </div>
-          <div class="package-table-frame">
-            <table class="package-table" aria-labelledby="film-packages-title">
-              <thead>
-                <tr>
-                  <th scope="col">Зона оклейки</th>
-                  <th scope="col"><span class="package-table__name">Базовый</span><strong>20 000 ₽</strong></th>
-                  <th scope="col"><span class="package-table__name">Расширенный</span><strong>25 000 ₽</strong></th>
-                  <th scope="col"><span class="package-table__name">Максимальный</span><strong>35 000 ₽</strong></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Капот и фары</th>
-                  <td><span role="img" aria-label="Входит">✓</span></td>
-                  <td><span role="img" aria-label="Входит">✓</span></td>
-                  <td><span role="img" aria-label="Входит">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Зона над лобовым стеклом</th>
-                  <td><span role="img" aria-label="Входит">✓</span></td>
-                  <td><span role="img" aria-label="Входит">✓</span></td>
-                  <td><span role="img" aria-label="Входит">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Зоны под ручками и зона погрузки багажника</th>
-                  <td><span role="img" aria-label="Входит">✓</span></td>
-                  <td><span role="img" aria-label="Входит">✓</span></td>
-                  <td><span role="img" aria-label="Входит">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Стойки лобового стекла и внутренние пороги</th>
-                  <td><span class="muted" role="img" aria-label="Не входит">—</span></td>
-                  <td><span role="img" aria-label="Входит">✓</span></td>
-                  <td><span role="img" aria-label="Входит">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Передние крылья</th>
-                  <td><span class="muted" role="img" aria-label="Не входит">—</span></td>
-                  <td><span class="muted" role="img" aria-label="Не входит">—</span></td>
-                  <td><span role="img" aria-label="Входит">✓</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="package-table-footer">
-            <p>Гарантия на оклейку — <strong>1 год</strong></p>
-            <button class="btn" type="button" data-order="film">Связаться со студией</button>
-          </div>
-        </div>
-      </section>
-
-      <div class="section">
-        <div class="container split">
-          <div class="prose">
-            <h2>Что можно оклеить</h2>
-            <p>Полиуретановой плёнкой можно оклеить кузов целиком или защитить отдельные зоны риска.</p>
-            <h3>Зоны риска</h3>
-            <p>Чаще всего оклеиваем передний бампер, <a href="#/uslugi/bronirovanie-far">фары</a>, передние крылья, стойки и зону над лобовым стеклом, зону погрузки багажника и участки под дверными ручками.</p>
-          </div>
-          <aside class="price-box">
-            <h3>Сроки оклейки</h3>
-            <ul>
-              <li>Зоны риска <b>1–2 дня</b></li>
-              <li>Полный кузов <b>4–7 дней</b></li>
-            </ul>
-          </aside>
-        </div>
-      </div>
-
-      <div class="section section--alt">
-        <div class="container">
-          <div class="section__head"><span class="eyebrow">Процесс</span><h2>Как мы работаем</h2></div>
-          <div class="steps">
-            <div class="step"><h3>Честный подбор плёнки</h3><p>В наличии полиуретан толщиной 195 и 210 мкм. Покажем оба образца, проверим их толщиномером и поможем выбрать плёнку под ваши задачи и бюджет.</p></div>
-            <div class="step"><h3>Оклейка с подворотом</h3><p>Удаляем битум, очищаем кузов детейлинг-глиной и обезжириваем поверхность. Заводим края плёнки внутрь деталей, чтобы они не цеплялись при уходе за автомобилем.</p></div>
-            <div class="step"><h3>Прозрачный процесс</h3><p>Работаем в чистом, тёплом боксе с профессиональным освещением. Вы можете приехать и посмотреть, как идёт оклейка. Согласованная цена сохраняется до конца работ.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container">
-          <div class="section__head"><span class="eyebrow">Портфолио</span><h2>Примеры работ</h2></div>
-          <div class="gallery" data-gallery="film"></div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= СТРАНИЦА: ТОНИРОВКА (#/uslugi/tonirovka) ================= -->
-    <section class="page" data-page="/uslugi/tonirovka" data-title="Тонировка стёкол">
-      <div class="page-hero">
-        <div class="container">
-          <div class="breadcrumbs"><a href="#/">Главная</a> / Услуги / Тонировка</div>
-          <h1>Тонировка стёкол</h1>
-          <p>Плёнки на стёкла, которые делают салон приватнее, прохладнее и защищают обивку от выгорания.</p>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container split">
-          <div class="prose">
-            <h2>Что это такое</h2>
-            <p>Тонировочная плёнка клеится на внутреннюю сторону стекла. Она снижает нагрев салона, задерживает ультрафиолет и делает пассажиров менее заметными снаружи. Атермальные плёнки почти прозрачны, но отражают значительную часть тепла.</p>
-            <p>Подбираем светопропускаемость с учётом требований закона: передние стёкла и лобовое — не темнее допустимого, задняя полусфера — на ваш выбор.</p>
-            <h3>Как мы работаем</h3>
-            <ul>
-              <li>очищаем и обезжириваем стёкла;</li>
-              <li>выкраиваем плёнку по форме стекла и формуем её феном;</li>
-              <li>клеим на монтажный раствор и выгоняем влагу;</li>
-              <li>проверяем отсутствие пузырей и пыли.</li>
-            </ul>
-          </div>
-          <aside class="price-box">
-            <span class="eyebrow">Стоимость</span>
-            <span class="price" data-price="tint">от —</span>
-            <ul>
-              <li>Задняя полусфера <b>2–3 часа</b></li>
-              <li>Атермальная плёнка <b>по запросу</b></li>
-              <li>Гарантия <b>до 5 лет</b></li>
-            </ul>
-            <button class="btn" type="button" data-order="tint">Записаться</button>
-          </aside>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container">
-          <div class="section__head"><span class="eyebrow">Портфолио</span><h2>Примеры работ</h2></div>
-          <div class="gallery" data-gallery="tint"></div>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="page" data-page="/uslugi/polirovka" data-title="Полировка">
-      <div class="page-hero">
-        <div class="container">
-          <div class="breadcrumbs"><a href="#/">Главная</a> / Услуги / Полировка</div>
-          <h1>Полировка</h1>
-          <p>Восстанавливаем блеск кузова и уменьшаем заметность мелких царапин и потёртостей.</p>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container split">
-          <div class="prose">
-            <h2>Какую полировку выбрать</h2>
-            <p>Мягкая полировка подходит для слегка потускневшего лака. Если дефектов больше, подбираем абразив и количество проходов после осмотра покрытия.</p>
-            <h3>Как проходит работа</h3>
-            <ul>
-              <li>Очищаем лакокрасочное покрытие от загрязнений.</li>
-              <li>Осматриваем покрытие под направленным светом и при необходимости замеряем его толщину.</li>
-              <li>Полируем кузов по элементам и проверяем результат под светом.</li>
-            </ul>
-          </div>
-          <aside class="price-box">
-            <span class="eyebrow">Стоимость</span>
-            <span class="price" data-price="polish">По запросу</span>
-            <p>Стоимость зависит от состояния лака, размеров автомобиля и количества этапов полировки.</p>
-            <button class="btn" type="button" data-order="polish">Рассчитать стоимость</button>
-          </aside>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container">
-          <div class="section__head"><span class="eyebrow">Портфолио</span><h2>Примеры работ</h2></div>
-          <div class="gallery" data-gallery="polish"></div>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="page" data-page="/uslugi/shumoizolyatsiya" data-title="Шумоизоляция">
-      <div class="page-hero">
-        <div class="container">
-          <div class="breadcrumbs"><a href="#/">Главная</a> / Услуги / Шумоизоляция</div>
-          <h1>Шумоизоляция</h1>
-          <p>Помогаем уменьшить гул от дороги, вибрации кузова и дребезг отделки.</p>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container split">
-          <div class="prose">
-            <h2>Какие зоны обрабатываем</h2>
-            <p>Подбираем объём работ по источнику шума. Можно начать с дверей или колёсных арок, а для комплексной обработки добавить пол и багажник.</p>
-            <h3>Как проходит работа</h3>
-            <ul>
-              <li>Уточняем, когда и откуда слышен шум.</li>
-              <li>Снимаем обшивку и укладываем виброизоляционные и звукопоглощающие материалы.</li>
-              <li>Собираем салон и проверяем крепления и работу снятых элементов.</li>
-            </ul>
-          </div>
-          <aside class="price-box">
-            <span class="eyebrow">Стоимость</span>
-            <span class="price" data-price="soundproofing">По запросу</span>
-            <p>Стоимость рассчитываем по модели автомобиля и выбранным зонам.</p>
-            <button class="btn" type="button" data-order="soundproofing">Рассчитать стоимость</button>
-          </aside>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container">
-          <div class="section__head"><span class="eyebrow">Портфолио</span><h2>Примеры работ</h2></div>
-          <div class="gallery" data-gallery="soundproofing"></div>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="page" data-page="/uslugi/bi-led" data-title="Замена линз в фарах">
-      <div class="page-hero">
-        <div class="container">
-          <div class="breadcrumbs"><a href="#/">Главная</a> / Услуги / Замена линз в фарах</div>
-          <h1>Замена линз в фарах</h1>
-          <p>Заменяем линзы в фарах легковых автомобилей и мототехники. Подбираем LED- или Bi-LED-модули, чтобы свет был ярким и ровным.</p>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container split">
-          <div class="prose">
-            <h2>Что входит в замену</h2>
-            <p>Проверяем состояние штатной оптики и подбираем модули под конструкцию фары. Bi-LED-модуль даёт ближний и дальний свет.</p>
-            <h3>Как проходит работа</h3>
-            <ul>
-              <li>Снимаем фары и разбираем корпус.</li>
-              <li>Устанавливаем модули и проверяем работу ближнего и дальнего света.</li>
-              <li>Собираем фары, проверяем герметичность и регулируем световой пучок.</li>
-            </ul>
-          </div>
-          <aside class="price-box">
-            <span class="eyebrow">Стоимость</span>
-            <span class="price" data-price="biled">По запросу</span>
-            <p>Стоимость зависит от модели фар и выбранных модулей. Даём гарантию на работу и комплектующие.</p>
-            <button class="btn" type="button" data-order="biled">Рассчитать стоимость</button>
-          </aside>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container">
-          <div class="section__head"><span class="eyebrow">Портфолио</span><h2>Примеры работ</h2></div>
-          <div class="gallery" data-gallery="biled"></div>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="page" data-page="/uslugi/zatemnenie-optiki" data-title="Затемнение оптики">
-      <div class="page-hero">
-        <div class="container">
-          <div class="breadcrumbs"><a href="#/">Главная</a> / Услуги / Затемнение оптики</div>
-          <h1>Затемнение оптики</h1>
-          <p>Меняем внешний вид фар за счёт затемнения декоративных элементов внутри корпуса.</p>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container split">
-          <div class="prose">
-            <h2>Какие элементы затемняем</h2>
-            <p>Подбираем оттенок для декоративных масок и рамок. Рабочие отражатели и другие элементы, от которых зависит световой пучок, сохраняем.</p>
-            <h3>Как проходит работа</h3>
-            <ul>
-              <li>Осматриваем оптику и согласовываем отделку.</li>
-              <li>Разбираем фары и обрабатываем выбранные декоративные детали.</li>
-              <li>Собираем корпус, проверяем герметичность и работу фар.</li>
-            </ul>
-          </div>
-          <aside class="price-box">
-            <span class="eyebrow">Стоимость</span>
-            <span class="price" data-price="optics">По запросу</span>
-            <p>Стоимость зависит от конструкции фар и выбранной отделки.</p>
-            <button class="btn" type="button" data-order="optics">Рассчитать стоимость</button>
-          </aside>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container">
-          <div class="section__head"><span class="eyebrow">Портфолио</span><h2>Примеры работ</h2></div>
-          <div class="gallery" data-gallery="optics"></div>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="page" data-page="/uslugi/bronirovanie-lobovogo-stekla" data-title="Бронирование лобового стекла">
-      <div class="page-hero"><div class="container">
-        <div class="breadcrumbs"><a href="#/">Главная</a> / Услуги / Бронирование лобового стекла</div>
-        <h1>Бронирование лобового стекла</h1>
-        <p>Прозрачная плёнка принимает на себя дорожный «пескоструй» и помогает защитить стекло от мелких сколов.</p>
-      </div></div>
-      <div class="section"><div class="container split">
-        <div class="prose"><h2>Как проходит оклейка</h2>
-          <p>Осматриваем и очищаем лобовое стекло. Снаружи наносим плёнку по форме стекла, разглаживаем её и проверяем края. После оклейки рассказываем, как ухаживать за покрытием.</p>
-        </div>
-        <aside class="price-box"><span class="eyebrow">Стоимость</span>
-          <span class="price" data-price="windshield">от 15 000 ₽</span>
-          <ul><li>Срок службы плёнки <b>8–9 месяцев</b></li></ul>
-          <button class="btn" type="button" data-order="windshield">Записаться</button>
-        </aside>
-      </div></div>
-      <div class="section section--alt"><div class="container"><h2>Примеры работ</h2><div class="gallery" data-gallery="windshield"></div></div></div>
-    </section>
-
-    <section class="page" data-page="/uslugi/bronirovanie-far" data-title="Бронирование фар">
-      <div class="page-hero">
-        <div class="container">
-          <div class="breadcrumbs"><a href="#/">Главная</a> / Услуги / Бронирование фар</div>
-          <h1>Бронирование фар</h1>
-          <p>Наносим прозрачную полиуретановую плёнку, которая принимает на себя контакт с песком и мелкими камнями.</p>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container split">
-          <div class="prose">
-            <h2>Как защищаем фары</h2>
-            <p>Плёнка помогает сохранить поверхность фар и уменьшает риск сколов и потёртостей. Перед оклейкой проверяем состояние пластика и подбираем материал по форме фары.</p>
-            <h3>Как проходит работа</h3>
-            <ul>
-              <li>Очищаем и обезжириваем поверхность фар.</li>
-              <li>Подгоняем плёнку по форме и наносим её на подготовленную поверхность.</li>
-              <li>Проверяем прилегание по краям и объясняем, как ухаживать за плёнкой.</li>
-            </ul>
-          </div>
-          <aside class="price-box">
-            <span class="eyebrow">Стоимость</span>
-            <span class="price" data-price="headlight-film">По запросу</span>
-            <p>Стоимость рассчитываем по размерам и форме фар.</p>
-            <button class="btn" type="button" data-order="headlight-film">Рассчитать стоимость</button>
-          </aside>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container">
-          <div class="section__head"><span class="eyebrow">Портфолио</span><h2>Примеры работ</h2></div>
-          <div class="gallery" data-gallery="headlight-film"></div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= СТРАНИЦА: НАШИ РАБОТЫ (#/raboty) ================= -->
-    <section class="page" data-page="/raboty" data-title="Наши работы">
-      <div class="page-hero">
-        <div class="container">
-          <div class="breadcrumbs"><a href="#/">Главная</a> / Наши работы</div>
-          <h1>Наши работы</h1>
-          <p>Выберите услугу, чтобы посмотреть фотографии работ по этому направлению.</p>
-        </div>
-      </div>
-      <div class="section">
-        <div class="container">
-          <!-- Фильтры: data-filter совпадает с ключом услуги в настройках script.js -->
-          <div class="filters" id="filters">
-            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
-            <button class="filter" type="button" data-filter="polish" aria-pressed="false">Полировка</button>
-            <button class="filter" type="button" data-filter="film" aria-pressed="false">Оклейка полиуретановой плёнкой</button>
-            <button class="filter" type="button" data-filter="ceramic" aria-pressed="false">Керамика</button>
-            <button class="filter" type="button" data-filter="soundproofing" aria-pressed="false">Шумоизоляция</button>
-            <button class="filter" type="button" data-filter="biled" aria-pressed="false">Замена линз в фарах</button>
-            <button class="filter" type="button" data-filter="tint" aria-pressed="false">Тонировка</button>
-            <button class="filter" type="button" data-filter="optics" aria-pressed="false">Затемнение оптики</button>
-            <button class="filter" type="button" data-filter="headlight-film" aria-pressed="false">Бронирование фар</button>
-            <button class="filter" type="button" data-filter="windshield" aria-pressed="false">Бронирование лобового стекла</button>
-          </div>
-          <!-- Сюда script.js выводит плитки выбранной услуги -->
-          <div class="gallery" id="works-gallery" data-gallery="all" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= СТРАНИЦА: КОНТАКТЫ (#/kontakty) ================= -->
-    <section class="page" data-page="/kontakty" data-title="Контакты">
-      <div class="page-hero">
-        <div class="container">
-          <div class="breadcrumbs"><a href="#/">Главная</a> / Контакты</div>
-          <h1>Контакты</h1>
-          <p>Напишите нам удобным вам способом и укажите марку и модель автомобиля. Подскажем стоимость и сроки.</p>
-        </div>
-      </div>
-      <div class="section">
-        <div class="container">
-          <div class="contact-methods">
-              <a class="contact-method" href="https://t.me/+79600348886"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 10 20-7-4 18-6-5-3 3v-6l9-7-11 6Z"/></svg><span><b>Telegram</b><small>Написать по номеру</small></span></a>
-              <a class="contact-method" href="https://max.ru/join/_CA6IK-OHV0x5eO2wnHFIo_G1dUO2nP7iGwFoM-RIpA"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1-5a9 9 0 1 1 4 5Z"/><circle cx="13" cy="11" r="3"/></svg><span><b>MAX</b><small>Открыть группу</small></span></a>
-              <a class="contact-method" href="https://www.avito.ru/kazan/predlozheniya_uslug/okleyka_avto_210mikron_bronirovanie_zony_riska_1780126453"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><g fill="currentColor" stroke="none"><circle cx="8" cy="14" r="6"/><circle cx="16" cy="6" r="4"/><circle cx="19" cy="15" r="3"/><circle cx="15" cy="20" r="2"/></g></svg><span><b>Авито</b><small>Перейти к объявлению</small></span></a>
-              <a class="contact-method" href="https://vk.ru/club230356070"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><text x="1" y="17" font-size="15" font-weight="800" fill="currentColor" stroke="none">VK</text></svg><span><b>ВКонтакте</b><small>Открыть сообщество</small></span></a>
-          </div>
-          <div class="studio-map"><h2>Как нас найти</h2><p>Казань, ул. Голубятникова, 24а · Ежедневно, 10:00–20:00, по предварительной записи.</p>
-            <iframe title="DeMaks Garage на Яндекс Картах" loading="lazy" src="https://yandex.ru/map-widget/v1/?mode=search&amp;oid=49340264527&amp;ol=biz&amp;z=16"></iframe>
-            <a class="btn btn--ghost" href="https://yandex.ru/navi/org/demaks_garage/49340264527">Открыть в Яндекс Картах</a>
-          </div>
-        </div>
-      </div>
-      <!-- Частые вопросы -->
-      <div class="section section--alt">
-        <div class="container faq">
-          <div class="section__head"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2></div>
-          <details><summary>Сколько стоит работа на мою машину?</summary><p>Цена зависит от размера автомобиля, состояния кузова и выбранных материалов. Напишите нам — мы уточним детали и назовём точную стоимость.</p></details>
-          <details><summary>Можно ли снять плёнку потом?</summary><p>Да. Качественная плёнка снимается без вреда для заводского лака, если краска не перекрашивалась.</p></details>
-          <details><summary>Сколько времени занимает работа?</summary><p>От пары часов для тонировки до недели для полной оклейки кузова. Сроки называем заранее.</p></details>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-title">
@@ -681,19 +171,19 @@
         </div>
         <div class="footer__col">
           <b>Услуги</b>
-          <a href="#/uslugi/plenka">Оклейка полиуретановой плёнкой</a>
-          <a href="#/uslugi/polirovka">Полировка</a>
-          <a href="#/uslugi/keramika">Керамика</a>
-          <a href="#/uslugi/shumoizolyatsiya">Шумоизоляция</a>
-          <a href="#/uslugi/bi-led">Замена линз в фарах</a>
-          <a href="#/uslugi/tonirovka">Тонировка</a>
-          <a href="#/uslugi/zatemnenie-optiki">Затемнение оптики</a>
-          <a href="#/uslugi/bronirovanie-far">Бронирование фар</a>
-          <a href="#/uslugi/bronirovanie-lobovogo-stekla">Бронирование лобового стекла</a>
+          <a href="./uslugi/plenka/">Оклейка полиуретановой плёнкой</a>
+          <a href="./uslugi/polirovka/">Полировка</a>
+          <a href="./uslugi/keramika/">Керамика</a>
+          <a href="./uslugi/shumoizolyatsiya/">Шумоизоляция</a>
+          <a href="./uslugi/bi-led/">Замена линз в фарах</a>
+          <a href="./uslugi/tonirovka/">Тонировка</a>
+          <a href="./uslugi/zatemnenie-optiki/">Затемнение оптики</a>
+          <a href="./uslugi/bronirovanie-far/">Бронирование фар</a>
+          <a href="./uslugi/bronirovanie-lobovogo-stekla/">Бронирование лобового стекла</a>
         </div>
         <div class="footer__col">
           <b>Компания</b>
-          <a href="#/raboty">Наши работы</a>
+          <a href="./raboty/">Наши работы</a>
         </div>
         <div class="footer__col">
           <b>Контакты</b>
@@ -709,6 +199,6 @@
   </footer>
 
   <!-- Скрипт подключён в конце, чтобы вся разметка уже была загружена -->
-  <script src="script.js?v=23"></script>
+  <script src="./script.js?v=24"></script>
 </body>
 </html>

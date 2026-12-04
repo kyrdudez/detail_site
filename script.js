@@ -5,7 +5,7 @@
      1. НАСТРОЙКИ — название, Telegram, цены, портфолио, отправка формы.
                     Обычно менять нужно только этот раздел.
      2. Подстановка настроек в страницу (название, цены, ссылки)
-     3. Маршрутизация: показ нужной «страницы» по адресу после #
+     3. Навигация и перенаправление старых ссылок
      4. Меню: выпадающий список «Услуги» и мобильное меню
      5. Портфолио: вывод фото или плиток-заглушек, фильтры
      6. Форма заявки: проверка полей и отправка в Telegram
@@ -216,57 +216,39 @@
 
 
   /* ======================================================================
-     3. Маршрутизация
-     Адрес страницы хранится после «#»: #/uslugi/plenka, #/raboty и т.д.
-     Так у каждой страницы свой адрес, ссылки можно сохранять и пересылать,
-     а кнопки «назад/вперёд» в браузере работают без сервера.
+     3. Навигация и старые ссылки
      ====================================================================== */
-
-  // Возвращает путь из адреса: «#/raboty» → «/raboty». Пустой адрес — главная.
-  function currentRoute() {
-    const path = location.hash.replace(/^#/, "");
-    return path.startsWith("/") ? path : "/";
-  }
-
-  // Показывает страницу, соответствующую текущему адресу.
-  const homeTitle = document.title;
+  const siteRoot = new URL("./", document.currentScript.src);
   const mobileLayout = window.matchMedia("(max-width: 860px)");
-  function resetMobilePosition() {
-    window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+  const route = $(".page").dataset.page;
+
+  function redirectLegacyLink() {
+    if (route !== "/" || !location.hash.startsWith("#/")) return false;
+    const legacyRoute = location.hash.slice(1).replace(/\/$/, "");
+    const link = $$("a[data-route]").find((item) => item.dataset.route === legacyRoute);
+    if (!link) return false;
+
+    const destination = new URL(link.href);
+    destination.search = location.search;
+    location.replace(destination.href);
+    return true;
   }
-  function showPage() {
-    const route = currentRoute();
-    const pages = $$(".page");
 
-    // Ищем страницу с таким адресом; если её нет — показываем главную.
-    const target = pages.find((p) => p.dataset.page === route) || pages.find((p) => p.dataset.page === "/");
-    pages.forEach((p) => p.classList.toggle("is-active", p === target));
-
-    // Заголовок вкладки: «Керамическое покрытие — НАЗВАНИЕ».
-    document.title = target.dataset.page === "/" ? homeTitle : target.dataset.title + " — " + SITE.name;
-
-    // Подсветка активного пункта меню.
-    $$("[data-route]").forEach((a) => a.classList.toggle("is-active", a.dataset.route === route));
-    // Кнопка «Услуги» подсвечивается на любой странице услуги.
+  function markCurrentPage() {
+    $$("a[data-route]").forEach((link) => {
+      if (link.dataset.route !== route) return;
+      link.classList.add("is-active");
+      link.setAttribute("aria-current", "page");
+    });
     $("#services-toggle").classList.toggle("is-active", route.startsWith("/uslugi/"));
-
-    // После перехода закрываем меню и поднимаемся к началу страницы.
-    closeMenus();
-    if (mobileLayout.matches) {
-      resetMobilePosition();
-      requestAnimationFrame(resetMobilePosition);
-    } else {
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
   }
-
 
   /* ======================================================================
      4. Меню
      ====================================================================== */
   const servicesMenu = $("#services-menu");
   const servicesToggle = $("#services-toggle");
-  $("#compare-film").addEventListener("click", () => {
+  $("#compare-film")?.addEventListener("click", () => {
     const heading = $("#home-packages");
     heading.focus({ preventScroll: true });
     heading.scrollIntoView({ block: "start" });
@@ -348,7 +330,7 @@
     const count = tile.photos.length;
     const photoLabel = count === 1 ? "Открыть фото" : count + " фото";
     return '<button type="button" class="tile tile--case" data-photo-case="' + index + '" aria-haspopup="dialog">' +
-      '<img src="' + escapeHtml(tile.photos[0].src) + '" alt="" loading="lazy">' +
+      '<img src="' + escapeHtml(new URL(tile.photos[0].src, siteRoot).href) + '" alt="" loading="lazy">' +
       '<span class="tile__cap"><b>' + escapeHtml(tile.title) + '</b>' +
       '<span>' + escapeHtml(tile.text) + '</span><span>' + photoLabel + '</span></span></button>';
   }
@@ -365,7 +347,7 @@
     const count = currentWork.photos.length;
     photoIndex = (index + count) % count;
     const photo = currentWork.photos[photoIndex];
-    photoImage.src = photo.src;
+    photoImage.src = new URL(photo.src, siteRoot).href;
     photoImage.alt = currentWork.title + " — " + photo.caption;
     photoCaption.hidden = count < 2;
     photoCaption.textContent = count > 1 ? (photoIndex + 1) + " из " + count : "";
@@ -460,26 +442,14 @@
     if (!mobileLayout.matches || window.scrollY < 8) header.classList.remove("is-compact");
     else if (window.scrollY > 60) header.classList.add("is-compact");
   }
-  function configureMobileNavigation() {
-    history.scrollRestoration = mobileLayout.matches ? "manual" : "auto";
-    syncMobileHeader();
-  }
-  configureMobileNavigation();
-  mobileLayout.addEventListener("change", configureMobileNavigation);
+  if (redirectLegacyLink()) return;
+  window.addEventListener("hashchange", redirectLegacyLink);
+  syncMobileHeader();
+  mobileLayout.addEventListener("change", syncMobileHeader);
   window.addEventListener("scroll", syncMobileHeader, { passive: true });
-  document.addEventListener("click", (event) => {
-    if (!mobileLayout.matches) return;
-    const link = event.target.closest('a[href^="#/"]');
-    if (link && link.hash.slice(1) === currentRoute()) {
-      event.preventDefault();
-      closeMenus();
-      resetMobilePosition();
-    }
-  });
   applySettings();
   initMenu();
   initPortfolio();
   initContactButtons();
-  showPage();                                   // показываем страницу по текущему адресу
-  window.addEventListener("hashchange", showPage); // и при каждой смене адреса
+  markCurrentPage();
 })();
