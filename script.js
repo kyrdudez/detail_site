@@ -40,16 +40,16 @@
       {
         title: "VOLGA",
         photos: [
-          { src: "img/portfolio/volga-front.webp", caption: "Белая VOLGA в студии, вид спереди" },
+          { src: "img/portfolio/volga-front.webp", caption: "VOLGA в студии, вид спереди" },
           { src: "img/portfolio/volga-film-process.webp", caption: "Нанесение защитной плёнки на капот VOLGA" },
           { src: "img/portfolio/volga-hood.webp", caption: "Капот VOLGA после оклейки" }
         ],
         services: { film: { text: "Бронирование капота полиуретановой плёнкой", photos: [0, 1, 2] } }
       },
       {
-        title: "Белый Mercedes-Benz",
+        title: "Mercedes-Benz",
         photos: [
-          { src: "img/portfolio/mercedes-front.webp", caption: "Белый Mercedes-Benz, вид спереди" },
+          { src: "img/portfolio/mercedes-front.webp", caption: "Mercedes-Benz, вид спереди" },
           { src: "img/portfolio/mercedes-side.webp", caption: "Mercedes-Benz, вид в три четверти" }
         ],
         services: {
@@ -58,25 +58,25 @@
         }
       },
       {
-        title: "Красный Chery",
+        title: "Chery",
         photos: [
-          { src: "img/portfolio/chery-film.webp", caption: "Красный Chery после оклейки плёнкой" }
+          { src: "img/portfolio/chery-film.webp", caption: "Chery после оклейки плёнкой" }
         ],
         services: {
           film: { text: "Оклейка полиуретановой плёнкой", photos: [0] }
         }
       },
       {
-        title: "Белый BMW",
+        title: "BMW",
         photos: [
-          { src: "img/portfolio/bmw-film-front.webp", caption: "Белый BMW после оклейки плёнкой" }
+          { src: "img/portfolio/bmw-film-front.webp", caption: "BMW после оклейки плёнкой" }
         ],
         services: {
           film: { text: "Оклейка полиуретановой плёнкой", photos: [0] }
         }
       },
       {
-        title: "Серый Volkswagen",
+        title: "Volkswagen",
         photos: [
           { src: "img/portfolio/vw-film-front.webp", caption: "Volkswagen, вид спереди" },
           { src: "img/portfolio/vw-film-side.webp", caption: "Volkswagen, вид в три четверти" }
@@ -86,19 +86,24 @@
         }
       },
       {
-        title: "Тонировка боковых стёкол",
+        title: "Тонировка",
         photos: [
-          { src: "img/portfolio/tint-side.webp", caption: "Боковые стёкла автомобиля после тонировки" },
-          { src: "img/portfolio/tint-mirror.webp", caption: "Вид на стёкла со стороны зеркала" }
+          { src: "img/portfolio/tint-side.webp", caption: "Тонировка" },
+          { src: "img/portfolio/tint-mirror.webp", caption: "Тонировка" },
+          { src: "img/portfolio/camry-rear.webp", caption: "Тонировка Toyota" }
         ],
-        services: { tint: { text: "Вид сбоку и со стороны зеркала", photos: [0, 1] } }
+        services: { tint: { text: "", photos: [0, 1, 2] } }
       },
       {
-        title: "Toyota Camry",
+        title: "Шумоизоляция",
         photos: [
-          { src: "img/portfolio/camry-rear.webp", caption: "Чёрная Toyota Camry с тонированным задним стеклом" }
+          { src: "img/portfolio/soundproofing-1.webp", caption: "Шумоизоляция пола и багажника" },
+          { src: "img/portfolio/soundproofing-2.webp", caption: "Шумоизоляция салона и колёсных арок" },
+          { src: "img/portfolio/soundproofing-3.webp", caption: "Шумоизоляция двери" },
+          { src: "img/portfolio/soundproofing-4.webp", caption: "Обработка двери виброизоляционным материалом" },
+          { src: "img/portfolio/soundproofing-5.webp", caption: "Укладка шумоизоляции в багажнике" }
         ],
-        services: { tint: { text: "Тонировка заднего стекла", photos: [0] } }
+        services: { soundproofing: { text: "Двери, пол и багажник", photos: [0, 1, 2, 3, 4] } }
       },
       {
         title: "BMW",
@@ -332,7 +337,7 @@
     return '<button type="button" class="tile tile--case" data-photo-case="' + index + '" aria-haspopup="dialog">' +
       '<img src="' + escapeHtml(new URL(tile.photos[0].src, siteRoot).href) + '" alt="" loading="lazy">' +
       '<span class="tile__cap"><b>' + escapeHtml(tile.title) + '</b>' +
-      '<span>' + escapeHtml(tile.text) + '</span><span>' + photoLabel + '</span></span></button>';
+      (tile.text ? '<span>' + escapeHtml(tile.text) + '</span>' : '') + '<span>' + photoLabel + '</span></span></button>';
   }
 
   const photoViewer = $("#photo-viewer");
